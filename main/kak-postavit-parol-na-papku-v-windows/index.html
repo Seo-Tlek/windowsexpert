@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пароль на папку в Windows: что реально работает вместо «встроенной» защиты</title>
+  <meta name="description" content="Штатными средствами Windows папку паролем не закрывают. Что можно сделать на самом деле: отдельная учётная запись и права NTFS, шифрование EFS и BitLocker, архив с паролем.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/main/kak-postavit-parol-na-papku-v-windows/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Общее", "item": "https://windowsexpert.ru/main/"}, {"@type": "ListItem", "position": 3, "name": "Как поставить пароль на папку в Windows", "item": "https://windowsexpert.ru/main/kak-postavit-parol-na-papku-v-windows/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/" class="is-on">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/main/">Общее</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как поставить пароль на папку в Windows</span>
+    
+  
+</nav>
+  <h1>Как поставить пароль на папку в Windows</h1>
+  <div class="slot" id="article-body"><p>В Windows нет команды «поставить пароль на папку». Многие инструкции в интернете предлагают скрипты и программы, которые лишь прячут папку, но не защищают её. Настоящая защита строится на шифровании и правах доступа.</p>
+<h2>Способ 1. Отдельная учётная запись и права доступа</h2>
+<p>Если компьютером пользуются несколько человек, у каждого должна быть своя учётная запись с паролем. Папка в профиле одного пользователя недоступна другим.</p>
+<ol>
+<li>Нажмите на папке правой кнопкой, «Свойства», вкладка «Безопасность».</li>
+<li>Нажмите «Изменить» и уберите права у лишних пользователей.</li>
+</ol>
+<p>Это защищает от других пользователей этого же компьютера, но не от того, кто достал диск и подключил к другому устройству.</p>
+<h2>Способ 2. Шифрование EFS (Pro, Enterprise, Education)</h2>
+<ol>
+<li>Нажмите на папке правой кнопкой, «Свойства», «Другие».</li>
+<li>Поставьте галочку «Шифровать содержимое для защиты данных» и нажмите «ОК».</li>
+<li>Сохраните резервную копию сертификата: Windows предложит это в уведомлении. Без неё файлы после переустановки Windows не открыть.</li>
+</ol>
+<p>Файлы открываются автоматически под вашей учётной записью и недоступны другим.</p>
+<h2>Способ 3. BitLocker для диска</h2>
+<p>Шифрует диск целиком. Включается в Панели управления, «Шифрование диска BitLocker» (в выпусках Pro и выше). Если у вас Домашняя версия, на поддерживаемых компьютерах доступно «Шифрование устройства» в Параметрах, «Обновление и безопасность».</p>
+<h2>Способ 4. Архив с паролем</h2>
+<ol>
+<li>Установите 7-Zip или WinRAR.</li>
+<li>Нажмите на папке правой кнопкой, «Добавить в архив».</li>
+<li>Выберите формат 7z или zip, метод шифрования AES-256 и введите пароль.</li>
+<li>Включите «Шифровать имена файлов» (в 7-Zip), чтобы список файлов тоже был скрыт.</li>
+<li>Исходную папку удалите.</li>
+</ol>
+<h2>Способ 5. Зашифрованный контейнер</h2>
+<p>Бесплатная программа VeraCrypt создаёт файл-контейнер, который подключается как диск после ввода пароля. Подходит, если вам нужно надёжно защитить много файлов.</p>
+<h2>Чего лучше не делать</h2>
+<p>Не ставьте программы, которые «ставят пароль на папку» одним нажатием, из случайных источников: многие из них только прячут папку, а часть содержит вредоносный код. Пароль нужно запоминать: восстановить его невозможно.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

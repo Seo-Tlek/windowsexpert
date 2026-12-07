@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кнопка Пуск слева в Windows 11: выравнивание панели задач в Параметрах и реестре</title>
+  <meta name="description" content="Как вернуть кнопку Пуск и значки к левому краю в Windows 11, где находится переключатель в разных сборках и что делать, если его нет.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/decor/kak-sdvinut-knopku-pusk-v-windows-11-vlevo/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Оформление", "item": "https://windowsexpert.ru/decor/"}, {"@type": "ListItem", "position": 3, "name": "Как сдвинуть кнопку Пуск в Windows 11 влево", "item": "https://windowsexpert.ru/decor/kak-sdvinut-knopku-pusk-v-windows-11-vlevo/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/" class="is-on">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/decor/">Оформление</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как сдвинуть кнопку Пуск в Windows 11 влево</span>
+    
+  
+</nav>
+  <h1>Как сдвинуть кнопку Пуск в Windows 11 влево</h1>
+  <div class="slot" id="article-body"><p>В Windows 11 кнопка Пуск и значки по умолчанию стоят по центру панели задач. Вернуть их к левому краю, как в Windows 10, можно одним переключателем.</p>
+<h2>Как сдвинуть</h2>
+<ol>
+<li>Нажмите правой кнопкой на пустом месте панели задач и выберите «Параметры панели задач». Или откройте Параметры (Win+I), «Персонализация», «Панель задач».</li>
+<li>Прокрутите до раздела «Поведение панели задач» и разверните его.</li>
+<li>В списке «Выравнивание панели задач» выберите «Слева».</li>
+</ol>
+<p>Изменение применяется сразу, перезагрузка не нужна.</p>
+<h2>Если переключателя нет в этом месте</h2>
+<p>В разных сборках Microsoft переносила пункт. В самых ранних версиях Windows 11 он находился прямо в верхней части списка настроек панели задач. Если вы не нашли «Выравнивание», используйте поиск по Параметрам: введите «выравнивание панели задач».</p>
+<p>Если Windows не активирована, раздел «Персонализация» может быть заблокирован: система пишет, что для персонализации нужно активировать Windows. Тогда используйте способ через реестр.</p>
+<h2>Через реестр</h2>
+<ol>
+<li>Нажмите Win+R, введите <strong>regedit</strong>.</li>
+<li>Перейдите в <strong>HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced</strong>.</li>
+<li>Создайте параметр DWORD (32 бита) с именем <strong>TaskbarAl</strong> и значением <strong>0</strong> (слева). Значение 1 возвращает выравнивание по центру.</li>
+<li>Нажмите Ctrl+Shift+Esc, найдите «Проводник Windows», выберите «Перезапустить».</li>
+</ol>
+<p>Перед правкой реестра сохраните экспорт ветки.</p>
+<h2>Как вернуть по центру</h2>
+<p>Выберите «По центру» в том же списке или поставьте <strong>TaskbarAl</strong> равным 1.</p>
+<p>Остальные настройки панели описаны на странице <a href="/nastroyka/kak-nastroit-panel-zadach-v-windows-11-polnoe-rukovodstvo/">настройка панели задач Windows 11</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

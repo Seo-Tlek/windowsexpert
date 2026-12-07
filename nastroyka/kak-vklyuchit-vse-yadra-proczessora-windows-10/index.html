@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Все ядра процессора в Windows 10: что на самом деле делает пункт «Число процессоров»</title>
+  <meta name="description" content="Что значит пункт «Число процессоров» в msconfig, почему Windows уже использует все ядра и когда эта настройка вообще нужна.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/nastroyka/kak-vklyuchit-vse-yadra-proczessora-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Настройка", "item": "https://windowsexpert.ru/nastroyka/"}, {"@type": "ListItem", "position": 3, "name": "Как включить все ядра процессора в Windows 10", "item": "https://windowsexpert.ru/nastroyka/kak-vklyuchit-vse-yadra-proczessora-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/" class="is-on">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/nastroyka/">Настройка</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как включить все ядра процессора в Windows 10</span>
+    
+  
+</nav>
+  <h1>Как включить все ядра процессора в Windows 10</h1>
+  <div class="slot" id="article-body"><p>Во многих инструкциях советуют «включить все ядра» через msconfig, чтобы ускорить компьютер. На самом деле Windows использует все ядра процессора сразу после установки, а эта галочка обычно только ограничивает их число.</p>
+<h2>Что делает настройка</h2>
+<ol>
+<li>Нажмите Win+R, введите <strong>msconfig</strong>.</li>
+<li>Откройте вкладку «Загрузка», нажмите «Дополнительные параметры».</li>
+<li>Здесь пункт «Число процессоров».</li>
+</ol>
+<p>Если галочка снята, система использует все доступные ядра. Если поставить её и выбрать число, Windows будет использовать только столько ядер при следующих загрузках. Выбрав максимальное значение, вы получите ровно то же, что было без галочки, никакого прироста.</p>
+<h2>Как проверить, что ядра работают</h2>
+<p>Откройте диспетчер задач (Ctrl+Shift+Esc), вкладку «Производительность», выберите «ЦП». В правом нижнем углу указаны «Ядра» и «Логические процессоры». Щёлкните правой кнопкой на графике и выберите «Изменить график», «Логические процессоры»: вы увидите нагрузку на каждое ядро отдельно.</p>
+<h2>Когда настройка нужна</h2>
+<ul>
+<li>Диагностика: нужно проверить, работает ли программа или драйвер, если ядро одно.</li>
+<li>Старые программы, которые падают на многоядерных процессорах.</li>
+<li>Тестирование: нужно сравнить поведение при разном числе ядер.</li>
+</ul>
+<h2>Если компьютер всё равно медленный</h2>
+<p>Причина почти никогда не в числе ядер. Чаще виноваты автозагрузка, мало места на диске или перегрев. Эти случаи разобраны на странице <a href="/performance/optimization-windows-10/">оптимизация Windows 10</a>. Что ещё есть в msconfig, написано на странице <a href="/main/msconfig-windows-10/">msconfig в Windows 10</a>.</p>
+<h2>Если вы уже поставили галочку</h2>
+<p>Откройте то же окно, снимите галочку «Число процессоров» и перезагрузите компьютер.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

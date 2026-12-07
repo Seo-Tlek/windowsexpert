@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Смена значка ярлыка в Windows 10: ico-файлы, библиотеки значков и возврат стандартного</title>
+  <meta name="description" content="Как сменить значок ярлыка, почему значок самого exe-файла так просто не меняется, где взять файл ico и как вернуть стандартный значок.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/decor/kak-izmenit-ikonku-prilozheniya-v-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Оформление", "item": "https://windowsexpert.ru/decor/"}, {"@type": "ListItem", "position": 3, "name": "Как изменить значок программы или ярлыка в Windows 10", "item": "https://windowsexpert.ru/decor/kak-izmenit-ikonku-prilozheniya-v-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/" class="is-on">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/decor/">Оформление</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как изменить значок программы или ярлыка в Windows 10</span>
+    
+  
+</nav>
+  <h1>Как изменить значок программы или ярлыка в Windows 10</h1>
+  <div class="slot" id="article-body"><p>Значок можно поменять у ярлыка, у папки и у диска. А вот значок самого exe-файла, встроенный в программу, штатными средствами Windows не меняется. Для этого нужен специальный редактор ресурсов.</p>
+<h2>Как сменить значок ярлыка</h2>
+<ol>
+<li>Нажмите на ярлыке правой кнопкой, «Свойства».</li>
+<li>На вкладке «Ярлык» нажмите «Сменить значок».</li>
+<li>Выберите значок из списка или нажмите «Обзор» и укажите файл <strong>.ico</strong>.</li>
+<li>Нажмите «ОК», затем «Применить».</li>
+</ol>
+<p>Готовые наборы значков лежат в системных файлах <strong>C:\Windows\System32\shell32.dll</strong> и <strong>C:\Windows\System32\imageres.dll</strong>: укажите их в окне выбора.</p>
+<h2>Как сменить значок папки</h2>
+<p>Нажмите на папке правой кнопкой, «Свойства», вкладка «Настройка», кнопка «Сменить значок». Выберите значок и подтвердите.</p>
+<h2>Где взять ico</h2>
+<ul>
+<li>На сайтах с наборами значков (скачивайте только с проверенных ресурсов).</li>
+<li>Из картинки: конвертируйте PNG с прозрачным фоном в формат ico онлайн-конвертером или программой. Лучше квадратная картинка от 256 на 256 пикселей.</li>
+<li>Из самой программы: значок exe-файла можно выбрать в окне «Сменить значок», указав путь к этому файлу.</li>
+</ul>
+<h2>Почему не меняется значок exe</h2>
+<p>Значок exe-файла хранится внутри файла как ресурс. Чтобы поменять его, нужна программа вроде Resource Hacker, а такие правки могут нарушить подпись файла или вызвать срабатывание антивируса. Проще создать ярлык и поменять значок у него.</p>
+<h2>Как вернуть стандартный</h2>
+<ul>
+<li>Для ярлыка: откройте «Сменить значок», нажмите «Обзор» и выберите исходный exe-файл программы, значок подтянется из него.</li>
+<li>Для папки: в «Сменить значок» нажмите «Восстановить значения по умолчанию».</li>
+</ul>
+<h2>Если значок не обновился</h2>
+<p>Перезапустите проводник: в диспетчере задач нажмите на «Проводник Windows» правой кнопкой и выберите «Перезапустить». Если не помогло, очистите кэш значков: введите в командной строке <strong>ie4uinit.exe -show</strong>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

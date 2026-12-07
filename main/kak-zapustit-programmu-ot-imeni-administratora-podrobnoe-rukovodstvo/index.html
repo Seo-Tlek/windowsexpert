@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Запуск от имени администратора в Windows: меню, Ctrl+Shift+Enter и постоянный запуск</title>
+  <meta name="description" content="Как запустить программу с правами администратора один раз или всегда, почему пункт серый и чем это отличается от учётной записи администратора.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/main/kak-zapustit-programmu-ot-imeni-administratora-podrobnoe-rukovodstvo/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Общее", "item": "https://windowsexpert.ru/main/"}, {"@type": "ListItem", "position": 3, "name": "Как запустить программу от имени администратора", "item": "https://windowsexpert.ru/main/kak-zapustit-programmu-ot-imeni-administratora-podrobnoe-rukovodstvo/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/" class="is-on">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/main/">Общее</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как запустить программу от имени администратора</span>
+    
+  
+</nav>
+  <h1>Как запустить программу от имени администратора</h1>
+  <div class="slot" id="article-body"><p>Некоторым программам нужен повышенный доступ: для записи в системные папки, изменения настроек, установки драйверов. Для этого их запускают от имени администратора.</p>
+<h2>Один раз</h2>
+<ul>
+<li>Нажмите на ярлыке или файле программы правой кнопкой и выберите «Запуск от имени администратора».</li>
+<li>Найдите программу в меню Пуск или поиске, нажмите и удерживайте Ctrl+Shift, затем нажмите Enter (или нажмите правой кнопкой и выберите пункт в меню).</li>
+<li>Для командной строки и PowerShell нажмите Win+X и выберите «Терминал (Администратор)» или «Windows PowerShell (Администратор)».</li>
+<li>Из окна «Выполнить» (Win+R) введите имя программы и нажмите Ctrl+Shift+Enter.</li>
+</ul>
+<p>На запрос контроля учётных записей ответьте «Да». Если вы работаете под обычным пользователем, потребуется ввести пароль администратора.</p>
+<h2>Всегда запускать с правами администратора</h2>
+<ol>
+<li>Нажмите на ярлыке правой кнопкой и выберите «Свойства».</li>
+<li>На вкладке «Ярлык» нажмите «Дополнительно».</li>
+<li>Поставьте галочку «Запуск от имени администратора» и нажмите «ОК».</li>
+</ol>
+<p>Если нужно, чтобы так запускалась сама программа, а не только ярлык, откройте свойства exe-файла, вкладку «Совместимость» и поставьте галочку «Выполнять эту программу от имени администратора».</p>
+<h2>Почему пункт серый или недоступен</h2>
+<ul>
+<li>У вас обычная учётная запись пользователя, без прав. Нужен пароль администратора.</li>
+<li>Для приложений из Microsoft Store такого режима нет: запустите их обычным способом.</li>
+<li>Галочка на вкладке «Совместимость» серая, если нажать «Изменить параметры для всех пользователей» не от администратора.</li>
+<li>Файл находится в расположении, где запуск запрещён политикой или антивирусом.</li>
+</ul>
+<h2>Чем это отличается от учётной записи администратора</h2>
+<p>Запуск от имени администратора повышает права одной программы на время её работы. Права самой учётной записи при этом не меняются. Если вам нужно стать администратором, смотрите страницу <a href="/main/kak-poluchit-prava-administratora-v-windows-10/">как получить права администратора</a>.</p>
+<h2>Осторожно</h2>
+<p>Запуск от имени администратора даёт программе почти полный контроль над системой. Не запускайте так файлы, источнику которых не доверяете.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

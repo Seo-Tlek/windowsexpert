@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>«Выходное аудиоустройство не установлено»: включаем устройство вывода и службу Windows Audio</title>
+  <meta name="description" content="Как исправить ошибку «Выходное аудиоустройство не установлено»: включить отключённое устройство в диспетчере и настройках звука, проверить службу Windows Audio и драйвер.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/oshibki/kak-ispravit-oshibku-vyhodnoe-audioustrojstvo-ne-ustanovleno-v-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Ошибки", "item": "https://windowsexpert.ru/oshibki/"}, {"@type": "ListItem", "position": 3, "name": "Ошибка «Выходное аудиоустройство не установлено» в Windows 10", "item": "https://windowsexpert.ru/oshibki/kak-ispravit-oshibku-vyhodnoe-audioustrojstvo-ne-ustanovleno-v-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/" class="is-on">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/oshibki/">Ошибки</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Ошибка «Выходное аудиоустройство не установлено» в Windows 10</span>
+    
+  
+</nav>
+  <h1>Ошибка «Выходное аудиоустройство не установлено» в Windows 10</h1>
+  <div class="slot" id="article-body"><p>Красный крестик на значке динамика и надпись «Выходное аудиоустройство не установлено» говорят о том, что Windows не видит устройство вывода звука. Проверьте по порядку.</p>
+<h2>1. Включите отключённое устройство в настройках звука</h2>
+<ol>
+<li>Нажмите Win+R, введите <strong>mmsys.cpl</strong>.</li>
+<li>На вкладке «Воспроизведение» нажмите правой кнопкой на пустом месте и включите «Показать отключённые устройства».</li>
+<li>Нажмите на динамики правой кнопкой и выберите «Включить», затем «Использовать по умолчанию».</li>
+</ol>
+<h2>2. Включите устройство в диспетчере устройств</h2>
+<ol>
+<li>Нажмите Win+X, «Диспетчер устройств».</li>
+<li>Раскройте «Звуковые, игровые и видеоустройства».</li>
+<li>Если у звукового устройства стрелка вниз, нажмите на него правой кнопкой и выберите «Включить устройство».</li>
+</ol>
+<p>Если устройства нет в списке, включите «Показать скрытые устройства» в меню «Вид».</p>
+<h2>3. Проверьте службу Windows Audio</h2>
+<p>Нажмите Win+R, введите <strong>services.msc</strong>. Найдите «Windows Audio» и «Средство построения конечных точек Windows Audio». Обе должны быть запущены, тип запуска «Автоматически». Если нет, нажмите «Запустить», затем перезагрузитесь.</p>
+<h2>4. Переустановите драйвер звука</h2>
+<ol>
+<li>В диспетчере устройств нажмите правой кнопкой на звуковое устройство, «Удалить устройство» (с удалением драйвера, если предлагается).</li>
+<li>Перезагрузите компьютер: Windows установит драйвер заново.</li>
+<li>Если звук не появился, скачайте драйвер звука с сайта производителя материнской платы или ноутбука.</li>
+</ol>
+<h2>5. Запустите средство устранения неполадок</h2>
+<p>Нажмите правой кнопкой на значок динамика и выберите «Устранение неполадок со звуком». Средство само попробует включить нужное.</p>
+<h2>6. Проверьте разъёмы</h2>
+<p>Если динамики подключены к передней панели, попробуйте задний разъём. В «Диспетчере Realtek HD» отключите определение гнёзд передней панели, если звук пропадает при подключении.</p>
+<h2>Чем эта ошибка отличается от других</h2>
+<p>Это конкретная ошибка отключённого или отсутствующего устройства. Если звука нет и без этой надписи, смотрите <a href="/oshibki/net-zvuka-na-kompyutere/">нет звука на компьютере</a>. Если молчат только наушники, смотрите <a href="/oshibki/chto-delat-esli-ne-rabotayut-naushniki-na-kompyutere-s-windows-10/">не работают наушники</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

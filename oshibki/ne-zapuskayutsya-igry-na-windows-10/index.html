@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Игра не запускается на Windows 10: DirectX, Visual C++, драйвер и антивирус</title>
+  <meta name="description" content="Что делать, если игра на Windows 10 не стартует: прочитать сообщение об ошибке, проверить DirectX, Visual C++, драйвер видеокарты, антивирус и целостность файлов игры.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/oshibki/ne-zapuskayutsya-igry-na-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Ошибки", "item": "https://windowsexpert.ru/oshibki/"}, {"@type": "ListItem", "position": 3, "name": "Не запускаются игры на Windows 10: что проверить", "item": "https://windowsexpert.ru/oshibki/ne-zapuskayutsya-igry-na-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/" class="is-on">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/oshibki/">Ошибки</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Не запускаются игры на Windows 10: что проверить</span>
+    
+  
+</nav>
+  <h1>Не запускаются игры на Windows 10: что проверить</h1>
+  <div class="slot" id="article-body"><p>Если игра вообще не открывается (окно мелькнуло и исчезло, ничего не происходит или появляется ошибка), причина почти всегда в одном из нескольких пунктов. Начните с текста ошибки: он подсказывает, какой компонент не найден.</p>
+<h2>1. Компоненты DirectX и Visual C++</h2>
+<ul>
+<li>Сообщения о файлах вроде <strong>d3dx9_43.dll</strong> или <strong>xinput1_3.dll</strong> означают отсутствие старых компонентов DirectX. Скачайте «Веб-установщик исполняемых библиотек DirectX для конечного пользователя» с сайта Microsoft и запустите.</li>
+<li>Сообщения о <strong>msvcp140.dll</strong>, <strong>vcruntime140.dll</strong> и похожих говорят об отсутствии пакетов Visual C++. Установите актуальные «Распространяемые пакеты Visual C++ для Visual Studio» с сайта Microsoft, обязательно версии x86 и x64.</li>
+</ul>
+<h2>2. Драйвер видеокарты</h2>
+<p>Старый драйвер часто вызывает сбои запуска. Обновите его с официального сайта производителя: <a href="/main/kak-obnovit-drajvera-videokarty/">как обновить драйвер видеокарты</a>. Если проблема началась сразу после обновления, откатите драйвер.</p>
+<h2>3. Антивирус</h2>
+<p>Антивирус мог удалить или заблокировать файл игры. Проверьте карантин, добавьте папку игры в исключения и восстановите файлы.</p>
+<h2>4. Целостность файлов игры</h2>
+<p>В Steam нажмите на игру правой кнопкой, «Свойства», «Установленные файлы», «Проверить целостность файлов игры». В других лаунчерах (Epic, GOG, Battle.net) есть похожая функция «Проверить файлы» или «Восстановить».</p>
+<h2>5. Права и совместимость</h2>
+<ul>
+<li>Нажмите на ярлыке игры правой кнопкой и выберите «Запуск от имени администратора».</li>
+<li>Для старых игр откройте «Свойства», вкладка «Совместимость», включите «Запустить программу в режиме совместимости с» и выберите, например, Windows 7.</li>
+</ul>
+<h2>6. Фоновые программы</h2>
+<p>Закройте программы с оверлеями и записью экрана, а также утилиты настройки видеокарты: они иногда конфликтуют с игрой. Проверьте, нет ли в автозагрузке лишних программ.</p>
+<h2>7. Журнал событий</h2>
+<p>Нажмите Win+R, введите <strong>eventvwr</strong>, откройте «Журналы Windows», «Приложение». Найдите ошибку со временем запуска игры: в описании будет указан файл или модуль, вызвавший сбой. По нему легко найти решение.</p>
+<h2>Если ничего не помогло</h2>
+<p>Переустановите игру, а при необходимости проверьте системные файлы. Если игра запускается, но идёт рывками, смотрите страницу <a href="/oshibki/tormozyat-igry-na-windows-10-kak-ispravit/">тормозят игры</a>. Про игровой режим читайте на странице <a href="/main/igrovoj-rezhim-windows-10/">игровой режим Windows 10</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

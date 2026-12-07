@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Время на Windows 10: ручная установка, синхронизация и что делать, если оно сбивается</title>
+  <meta name="description" content="Как выставить время и часовой пояс вручную, включить автоматическую синхронизацию и что проверить, если после перезагрузки время снова неправильное.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/main/pomenyat-vremya-na-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Общее", "item": "https://windowsexpert.ru/main/"}, {"@type": "ListItem", "position": 3, "name": "Как поменять время и часовой пояс на Windows 10", "item": "https://windowsexpert.ru/main/pomenyat-vremya-na-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/" class="is-on">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/main/">Общее</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как поменять время и часовой пояс на Windows 10</span>
+    
+  
+</nav>
+  <h1>Как поменять время и часовой пояс на Windows 10</h1>
+  <div class="slot" id="article-body"><p>Если время не совпадает с реальным или часовой пояс стоит не тот, поправить это можно в Параметрах за минуту.</p>
+<h2>Автоматическая установка</h2>
+<ol>
+<li>Откройте Параметры (Win+I), «Время и язык», «Дата и время».</li>
+<li>Включите «Установить время автоматически» и «Автоматически устанавливать часовой пояс».</li>
+<li>Для немедленной синхронизации прокрутите вниз и нажмите «Синхронизировать» в блоке «Синхронизация часов».</li>
+</ol>
+<p>Автоматический часовой пояс определяется по подключению к интернету и местоположению. Если выбран неверно, выключите автоматический выбор и укажите пояс вручную.</p>
+<h2>Установить вручную</h2>
+<ol>
+<li>В том же разделе выключите «Установить время автоматически».</li>
+<li>Нажмите «Изменить» в блоке «Установка даты и времени вручную».</li>
+<li>Введите дату и время и нажмите «Изменить».</li>
+<li>В списке «Часовой пояс» выберите свой.</li>
+</ol>
+<h2>Если синхронизация не срабатывает</h2>
+<ul>
+<li>Нажмите Win+R, введите <strong>services.msc</strong>, найдите «Служба времени Windows», убедитесь, что она запущена, а тип запуска «Автоматически» или «Вручную (запуск по триггеру)».</li>
+<li>Измените сервер времени: Панель управления, «Часы и регион», «Дата и время», вкладка «Время по Интернету», «Изменить параметры». Выберите <strong>time.windows.com</strong> или введите <strong>pool.ntp.org</strong> и нажмите «Обновить сейчас».</li>
+<li>Принудительная синхронизация из командной строки от администратора: <strong>w32tm /resync</strong>.</li>
+</ul>
+<h2>Если время сбивается после перезагрузки</h2>
+<p>Если после выключения компьютера время возвращается к старому значению, чаще всего села батарейка CMOS на материнской плате (круглая CR2032). Её меняют за пару минут, но для этого нужно вскрыть корпус.</p>
+<h2>Если на компьютере две системы</h2>
+<p>При установке Windows рядом с Linux время может расходиться на несколько часов: системы по-разному хранят время в BIOS. В Linux это настраивается отдельно.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

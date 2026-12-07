@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отключение брандмауэра Windows 10: панель управления, Параметры и включение обратно</title>
+  <meta name="description" content="Как выключить брандмауэр Защитника Windows в Windows 10 для частной или общедоступной сети и как включить его снова.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/main/otklyuchit-brandmauer-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Общее", "item": "https://windowsexpert.ru/main/"}, {"@type": "ListItem", "position": 3, "name": "Как отключить брандмауэр в Windows 10", "item": "https://windowsexpert.ru/main/otklyuchit-brandmauer-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/" class="is-on">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/main/">Общее</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как отключить брандмауэр в Windows 10</span>
+    
+  
+</nav>
+  <h1>Как отключить брандмауэр в Windows 10</h1>
+  <div class="slot" id="article-body"><p>Брандмауэр защищает компьютер от нежелательных соединений. Его отключают на время, чтобы проверить, не он ли блокирует программу или игру. Оставлять защиту выключенной надолго не стоит.</p>
+<h2>Способ 1. Панель управления</h2>
+<ol>
+<li>Нажмите Win+R, введите <strong>firewall.cpl</strong> и нажмите Enter.</li>
+<li>Слева выберите «Включение и отключение брандмауэра Защитника Windows».</li>
+<li>Для нужного профиля сети выберите «Отключить брандмауэр Защитника Windows».</li>
+<li>Нажмите «ОК».</li>
+</ol>
+<p>Профиля два: «Параметры для частной сети» (домашняя сеть) и «Параметры для общественной сети» (кафе, гостиница). Для проверки программы дома отключайте только частную сеть.</p>
+<h2>Способ 2. Параметры</h2>
+<ol>
+<li>Откройте Параметры, «Обновление и безопасность», «Безопасность Windows».</li>
+<li>Нажмите «Брандмауэр и защита сети».</li>
+<li>Выберите профиль, к которому подключены (рядом с ним пометка «активный»).</li>
+<li>Переведите переключатель «Брандмауэр Защитника Windows» в положение «Откл.».</li>
+</ol>
+<h2>Способ 3. Командная строка</h2>
+<p>Запустите командную строку от имени администратора и введите:</p>
+<ul>
+<li><strong>netsh advfirewall set allprofiles state off</strong> отключает во всех профилях;</li>
+<li><strong>netsh advfirewall set allprofiles state on</strong> включает обратно.</li>
+</ul>
+<h2>Как включить снова</h2>
+<p>Откройте тот же экран и выберите «Включить брандмауэр Защитника Windows» для каждого профиля. Если настройки были изменены, нажмите «Восстановить значения по умолчанию» слева в окне брандмауэра.</p>
+<h2>Что важно помнить</h2>
+<p>Если программе нужен только один порт, безопаснее открыть его, а не выключать защиту: <a href="/nastroyka/kak-otkryt-porty-na-windows-10/">как открыть порт</a>. Общедоступную сеть оставляйте защищённой всегда.</p>
+<p>Если у вас новая система, то порядок другой: <a href="/nastroyka/kak-otklyuchit-brandmauer-windows-11-poshagovaya-instrukcziya/">брандмауэр в Windows 11</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

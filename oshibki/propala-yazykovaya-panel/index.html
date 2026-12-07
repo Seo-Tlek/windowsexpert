@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пропала языковая панель Windows: как вернуть</title>
+  <meta name="description" content="Исчез значок RU/EN в трее Windows 10 и 11? 6 способов вернуть языковую панель: настройки, ctfmon.exe, планировщик заданий и реестр. Простая инструкция.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/oshibki/propala-yazykovaya-panel/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Ошибки", "item": "https://windowsexpert.ru/oshibki/"}, {"@type": "ListItem", "position": 3, "name": "Пропала языковая панель: как вернуть", "item": "https://windowsexpert.ru/oshibki/propala-yazykovaya-panel/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/" class="is-on">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/oshibki/">Ошибки</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Пропала языковая панель: как вернуть</span>
+    
+  
+</nav>
+  <h1>Пропала языковая панель: как вернуть</h1>
+  <div class="slot" id="article-body"><p>Значок переключения языка (RU/ENG) в области уведомлений пропал, и непонятно, какая раскладка активна? Чаще всего это сбой процесса <code>ctfmon.exe</code> или изменение настроек после обновления.</p>
+<h2>Способы решения</h2>
+<h3>1. Включите значок в параметрах</h3>
+<p>Windows 10: «Параметры» → «Время и язык» → «Язык» → «Расширенные параметры клавиатуры» → включите «Использовать панель языка на рабочем столе». Windows 11: «Параметры» → «Время и язык» → «Ввод» → «Расширенные параметры клавиатуры».</p>
+<h3>2. Проверьте панель задач</h3>
+<p>В «Параметры» → «Персонализация» → «Панель задач» → «Включение и выключение системных значков» убедитесь, что «Индикатор ввода» включён.</p>
+<h3>3. Запустите ctfmon.exe</h3>
+<p>Win+R → <code>ctfmon.exe</code> → Enter. Если панель появилась, добавьте процесс в автозагрузку (способы 4-5).</p>
+<h3>4. Добавьте в автозагрузку через реестр</h3>
+<p>Откройте <code>regedit</code> и перейдите в <code>HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run</code>. Создайте строковый параметр <code>ctfmon</code> со значением <code>C:\Windows\System32\ctfmon.exe</code>.</p>
+<h3>5. Проверьте планировщик заданий</h3>
+<p><code>taskschd.msc</code> → «Библиотека планировщика» → Microsoft → Windows → TextServicesFramework → задача <code>MsCtfMonitor</code> должна быть включена.</p>
+<h3>6. Добавьте язык заново</h3>
+<p>Удалите и снова добавьте русский или английский язык в параметрах. Проверьте, что установлено минимум два языка ввода.</p>
+<h3>7. Проверьте систему</h3>
+<pre><code>sfc /scannow</code></pre>
+<p>Если проблема связана с зависшим интерфейсом, смотрите <a href="/oshibki/ne-otkryvaetsya-menyu-pusk/">Не открывается меню Пуск</a>.</p>
+<h2>Частые вопросы</h2>
+<p><strong>Почему значок пропадает после обновления?</strong> Обновление может сбросить настройки или задачу <code>MsCtfMonitor</code>.</p>
+<p><strong>Раскладка переключается, но значка нет, это нормально?</strong> Это значит, что индикатор отключён, но служба ввода работает.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

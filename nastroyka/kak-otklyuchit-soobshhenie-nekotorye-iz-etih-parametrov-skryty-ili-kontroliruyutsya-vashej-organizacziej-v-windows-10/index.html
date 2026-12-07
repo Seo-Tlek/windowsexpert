@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Убираем надпись «параметры скрыты или контролируются организацией» в Параметрах Windows 10</title>
+  <meta name="description" content="Что проверить и как убрать надпись в Параметрах Windows 10: выпуск системы, ключи реестра, старые политики и сторонние программы настройки приватности.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/nastroyka/kak-otklyuchit-soobshhenie-nekotorye-iz-etih-parametrov-skryty-ili-kontroliruyutsya-vashej-organizacziej-v-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Настройка", "item": "https://windowsexpert.ru/nastroyka/"}, {"@type": "ListItem", "position": 3, "name": "Как убрать сообщение «Некоторые из этих параметров скрыты или контролируются вашей организацией» в Windows 10", "item": "https://windowsexpert.ru/nastroyka/kak-otklyuchit-soobshhenie-nekotorye-iz-etih-parametrov-skryty-ili-kontroliruyutsya-vashej-organizacziej-v-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/" class="is-on">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/nastroyka/">Настройка</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как убрать сообщение «Некоторые из этих параметров скрыты или контролируются вашей организацией» в Windows 10</span>
+    
+  
+</nav>
+  <h1>Как убрать сообщение «Некоторые из этих параметров скрыты или контролируются вашей организацией» в Windows 10</h1>
+  <div class="slot" id="article-body"><p>Эта надпись появляется вверху окна Параметров, например в разделе «Обновление и безопасность» или «Конфиденциальность». Она значит, что какая-то политика зафиксировала значение, и переключатель стал недоступен. На личном компьютере такое обычно остаётся после ручных правок или программ для отключения слежки.</p>
+<h2>Сначала проверьте</h2>
+<ul>
+<li>Рабочий ли это компьютер. Если он подключён к рабочему домену или управляется системным администратором, политики снимать нельзя.</li>
+<li>Какой у вас выпуск Windows: Домашняя или Pro. От этого зависит, чем вы будете проверять политики.</li>
+<li>Не ставили ли вы программы вроде O&amp;O ShutUp10 или других «отключателей телеметрии». Они записывают политики в реестр.</li>
+</ul>
+<h2>Что делать в Windows 10 Pro</h2>
+<ol>
+<li>Нажмите Win+R, введите <strong>gpedit.msc</strong>.</li>
+<li>Найдите нужную политику (например, «Разрешить телеметрию» в «Конфигурации компьютера», «Административные шаблоны», «Компоненты Windows», «Сборки для сбора данных и предварительные сборки»).</li>
+<li>Откройте её и выберите «Не задано».</li>
+<li>Примените и выполните в командной строке от администратора: <strong>gpupdate /force</strong>.</li>
+</ol>
+<h2>Что делать в Windows 10 Домашняя</h2>
+<p>Редактора gpedit в Домашней версии нет. Политики сохраняются в реестре, и их нужно удалить вручную.</p>
+<ol>
+<li>Нажмите Win+R, введите <strong>regedit</strong>.</li>
+<li>Сделайте экспорт ветки, которую собираетесь менять (Файл, Экспорт).</li>
+<li>Перейдите в <strong>HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows</strong> и посмотрите подразделы: DataCollection, WindowsUpdate, Personalization.</li>
+<li>Удалите параметры, которые вы или программа создали. Если сомневаетесь, удаляйте только те, что относятся к проблемному разделу Параметров.</li>
+<li>Перезагрузите компьютер.</li>
+</ol>
+<h2>Если не помогло</h2>
+<p>Можно сбросить все локальные политики. Откройте командную строку от администратора и выполните по очереди:</p>
+<ol>
+<li><strong>RD /S /Q "%WinDir%\System32\GroupPolicyUsers"</strong></li>
+<li><strong>RD /S /Q "%WinDir%\System32\GroupPolicy"</strong></li>
+<li><strong>gpupdate /force</strong></li>
+</ol>
+<p>Затем перезагрузите компьютер. Эту команду стоит применять только на домашнем компьютере, не на рабочем. Перед ней создайте точку восстановления.</p>
+<h2>Откуда это берётся</h2>
+<p>Смысл блокировки и частые места, где она мешает, разобраны на странице <a href="/oshibki/nekotorymi-parametrami-upravlyaet-vasha-organizacziya/">про управление параметрами организацией</a>. Здесь только способ убрать эту надпись в Windows 10.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

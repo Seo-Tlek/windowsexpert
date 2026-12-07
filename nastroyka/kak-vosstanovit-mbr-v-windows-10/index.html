@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Восстановление загрузочной записи MBR в Windows 10 командой bootrec</title>
+  <meta name="description" content="Как с установочной флешки восстановить MBR в Windows 10, какие команды выполнить и что делать, если диск оказался GPT и bootrec не помогает.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/nastroyka/kak-vosstanovit-mbr-v-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Настройка", "item": "https://windowsexpert.ru/nastroyka/"}, {"@type": "ListItem", "position": 3, "name": "Как восстановить MBR в Windows 10", "item": "https://windowsexpert.ru/nastroyka/kak-vosstanovit-mbr-v-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/" class="is-on">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/nastroyka/">Настройка</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как восстановить MBR в Windows 10</span>
+    
+  
+</nav>
+  <h1>Как восстановить MBR в Windows 10</h1>
+  <div class="slot" id="article-body"><p>Повреждённая загрузочная запись MBR проявляется так: компьютер включается и пишет «Operating System not found», «Missing operating system» или просто показывает чёрный экран с курсором. Исправить это можно с установочной флешки Windows 10.</p>
+<h2>Запуск командной строки с флешки</h2>
+<ol>
+<li>Вставьте установочную флешку и загрузитесь с неё (клавиша выбора загрузочного устройства при включении, обычно F12, F11 или Esc).</li>
+<li>На первом экране выберите язык и нажмите «Далее».</li>
+<li>Нажмите «Восстановление системы» внизу слева.</li>
+<li>Выберите «Поиск и устранение неисправностей», затем «Командная строка».</li>
+</ol>
+<h2>Команды восстановления</h2>
+<p>Введите по очереди, после каждой нажимайте Enter:</p>
+<ol>
+<li><strong>bootrec /fixmbr</strong> записывает новую загрузочную запись.</li>
+<li><strong>bootrec /fixboot</strong> записывает новый загрузочный сектор.</li>
+<li><strong>bootrec /scanos</strong> ищет установленные системы.</li>
+<li><strong>bootrec /rebuildbcd</strong> пересоздаёт хранилище загрузки. На вопрос о добавлении системы в список введите Y.</li>
+</ol>
+<p>Закройте окно, нажмите «Продолжить» и убедитесь, что компьютер загружается с диска, а не с флешки.</p>
+<h2>Если fixboot пишет «Отказано в доступе»</h2>
+<p>Введите <strong>bootsect /nt60 sys</strong>, затем повторите <strong>bootrec /fixboot</strong>. Если не помогает, смотрите ниже раздел про GPT.</p>
+<h2>Проверьте, MBR у вас или GPT</h2>
+<p>Команда <strong>bootrec /fixmbr</strong> имеет смысл только для дисков MBR. Проверьте стиль разделов:</p>
+<ol>
+<li>В командной строке введите <strong>diskpart</strong>.</li>
+<li>Введите <strong>list disk</strong>.</li>
+<li>Посмотрите на столбец «GPT»: звёздочка означает GPT, пусто означает MBR.</li>
+<li>Введите <strong>exit</strong> для выхода.</li>
+</ol>
+<p>Если звёздочка стоит, загрузчик находится на разделе EFI, и поможет команда <strong>bcdboot C:\Windows</strong> (буква диска с Windows в среде восстановления может быть другой, проверьте командой <strong>dir C:\</strong>).</p>
+<h2>Что дальше</h2>
+<p>Общий порядок действий, если Windows не стартует, описан на странице <a href="/oshibki/vosstanovlenie-zagruzchika/">восстановление загрузчика Windows 10</a>. Если вы хотите перевести диск на GPT, смотрите <a href="/nastroyka/preobrazovanie-mbr-v-gpt/">преобразование MBR в GPT</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

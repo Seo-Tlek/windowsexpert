@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gpedit.msc в Windows 11: есть ли редактор в Домашней версии и чем его заменить</title>
+  <meta name="description" content="Как открыть редактор групповой политики, почему его нет в Windows 11 Домашняя и как сделать то же самое через реестр. Два примера настроек.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/windows-11/gruppovaya-politika-windows-11/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Windows 11", "item": "https://windowsexpert.ru/windows-11/"}, {"@type": "ListItem", "position": 3, "name": "Групповая политика в Windows 11: что это и где её искать", "item": "https://windowsexpert.ru/windows-11/gruppovaya-politika-windows-11/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/" class="is-on">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/windows-11/">Windows 11</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Групповая политика в Windows 11: что это и где её искать</span>
+    
+  
+</nav>
+  <h1>Групповая политика в Windows 11: что это и где её искать</h1>
+  <div class="slot" id="article-body"><p>Групповая политика позволяет менять скрытые настройки Windows одним переключателем: запретить доступ к панели управления, убрать экран блокировки, ограничить установку программ. Редактор называется <strong>gpedit.msc</strong>.</p>
+<h2>Как открыть редактор</h2>
+<p>Нажмите Win+R, введите <strong>gpedit.msc</strong> и нажмите Enter. Откроется окно с двумя ветками: «Конфигурация компьютера» действует на всех пользователей, «Конфигурация пользователя» только на текущего.</p>
+<h2>Почему редактора нет</h2>
+<p>Он входит только в выпуски Windows 11 Pro, Enterprise и Education. В Windows 11 Домашняя при запуске вы увидите сообщение, что файл не найден. Узнать свой выпуск можно в Параметрах, раздел «Система», пункт «О системе».</p>
+<p>Нужны сторонние пакеты, которые «добавляют» gpedit в Домашнюю версию, но они не поддерживаются Microsoft. Надёжнее сделать то же самое напрямую через реестр: каждая политика в итоге просто пишет значение в определённую ветку.</p>
+<h2>Пример 1. Убрать экран блокировки</h2>
+<p>В редакторе: «Конфигурация компьютера», «Административные шаблоны», «Панель управления», «Персонализация», пункт «Запрет отображения экрана блокировки», значение «Включено».</p>
+<p>Тот же результат через реестр: в ветке <strong>HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Personalization</strong> создайте параметр DWORD с именем <strong>NoLockScreen</strong> и значением 1. Если раздела Personalization нет, создайте его вручную.</p>
+<h2>Пример 2. Закрыть доступ к панели управления и Параметрам</h2>
+<p>В редакторе: «Конфигурация пользователя», «Административные шаблоны», «Панель управления», пункт «Запретить доступ к панели управления и параметрам компьютера».</p>
+<p>В реестре: ветка <strong>HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer</strong>, параметр DWORD <strong>NoControlPanel</strong> со значением 1. Чтобы вернуть доступ, удалите параметр или поставьте 0.</p>
+<h2>Как откатить политику</h2>
+<p>В редакторе верните пункту значение «Не задано». Именно «Не задано», а не «Отключено»: так Windows забудет про политику, а не получит команду делать обратное. В реестре удалите созданный параметр.</p>
+<p>Перед правкой реестра сделайте экспорт ветки. Как это делается, написано на странице <a href="/nastroyka/redaktor-reestra-windows-10-poshagovoe-rukovodstvo/">про редактор реестра</a>.</p>
+<h2>Что делать, если политику уже кто-то задал</h2>
+<p>Если после этого в Параметрах появилась надпись о том, что некоторыми параметрами управляет организация, причины и способы снять её разобраны на странице <a href="/oshibki/nekotorymi-parametrami-upravlyaet-vasha-organizacziya/">про управление организацией</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

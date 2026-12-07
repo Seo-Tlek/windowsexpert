@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разработка десктопных приложений для Windows: из чего состоит программа и где её запускают</title>
+  <meta name="description" content="Чем окно программы отличается от сайта, из чего собирается простое приложение для Windows, какими средствами его делают и какие проблемы бывают при установке у пользователя.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/main/osnovy-razrabotki-desktopnyh-prilozhenij/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Общее", "item": "https://windowsexpert.ru/main/"}, {"@type": "ListItem", "position": 3, "name": "Основы разработки десктопных приложений для Windows", "item": "https://windowsexpert.ru/main/osnovy-razrabotki-desktopnyh-prilozhenij/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/" class="is-on">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/main/">Общее</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Основы разработки десктопных приложений для Windows</span>
+    
+  
+</nav>
+  <h1>Основы разработки десктопных приложений для Windows</h1>
+  <div class="slot" id="article-body"><p>Десктопное приложение это программа, которая устанавливается на компьютер и работает в собственном окне, без браузера. Текстовый редактор, калькулятор, архиватор, игровой клиент: всё это десктопные приложения.</p>
+<h2>Чем окно программы отличается от сайта</h2>
+<ul>
+<li>Программа работает на компьютере пользователя и может читать и сохранять файлы, обращаться к принтеру, камере, USB-устройствам.</li>
+<li>Для работы обычно не нужен интернет.</li>
+<li>Её нужно установить или хотя бы запустить файл exe. Сайт открывается по ссылке.</li>
+<li>Обновления доставляются отдельно: программа должна сама проверять новую версию или пользователь скачивает её вручную.</li>
+</ul>
+<h2>Из чего собирается простое приложение</h2>
+<ol>
+<li><strong>Интерфейс:</strong> окна, кнопки, поля ввода.</li>
+<li><strong>Логика:</strong> код, который обрабатывает действия пользователя.</li>
+<li><strong>Данные:</strong> файлы, настройки, иногда небольшая база данных.</li>
+<li><strong>Упаковка:</strong> исполняемый файл exe и, при необходимости, установщик.</li>
+</ol>
+<h2>Чем делают такие программы</h2>
+<ul>
+<li><strong>C# и .NET</strong> (Windows Forms, WPF, WinUI). Основной путь для Windows. Среда разработки Visual Studio Community бесплатна для личного использования.</li>
+<li><strong>C++</strong> для программ, где важна скорость, например игр и редакторов.</li>
+<li><strong>Python</strong> с библиотеками Tkinter или PyQt для небольших утилит.</li>
+<li><strong>Electron</strong> позволяет делать приложения на веб-технологиях (HTML, JavaScript), но такие программы тяжелее.</li>
+</ul>
+<h2>Где программу запускают</h2>
+<p>Приложение запускается на компьютерах с нужной версией Windows. Для распространения собирают установщик (например, MSIX или Inno Setup), который копирует файлы и создаёт ярлыки.</p>
+<h2>Типовые проблемы при установке у пользователя</h2>
+<ul>
+<li>Не хватает среды выполнения: .NET или пакета Visual C++.</li>
+<li>Windows SmartScreen предупреждает о неподписанной программе.</li>
+<li>Антивирус ошибочно блокирует новый файл.</li>
+<li>Программа рассчитана на другую разрядность системы или требует прав администратора.</li>
+</ul>
+<p>Эти сбои подробно разобраны на странице <a href="/oshibki/osnovy-i-problemy-razvertyvaniya-prilozhenij/">проблемы развёртывания приложений</a>. Для проверки неопубликованных приложений в Windows используется режим разработчика: <a href="/nastroyka/kak-vklyuchit-rezhim-razrabotchika-windows-10/">как его включить</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

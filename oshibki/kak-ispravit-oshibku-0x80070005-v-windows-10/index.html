@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Код 0x80070005 «Отказано в доступе»: при обновлении, активации и копировании файлов</title>
+  <meta name="description" content="Что означает код 0x80070005 и как исправить его при обновлении Windows, активации и копировании файлов. Для каждого случая своя причина и свои шаги.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/oshibki/kak-ispravit-oshibku-0x80070005-v-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Ошибки", "item": "https://windowsexpert.ru/oshibki/"}, {"@type": "ListItem", "position": 3, "name": "Ошибка 0x80070005 в Windows 10: как исправить", "item": "https://windowsexpert.ru/oshibki/kak-ispravit-oshibku-0x80070005-v-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/" class="is-on">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/oshibki/">Ошибки</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Ошибка 0x80070005 в Windows 10: как исправить</span>
+    
+  
+</nav>
+  <h1>Ошибка 0x80070005 в Windows 10: как исправить</h1>
+  <div class="slot" id="article-body"><p>Код 0x80070005 означает «Отказано в доступе»: у процесса не хватило прав для операции. Причина зависит от того, где ошибка появилась, поэтому решения для разных случаев разные.</p>
+<h2>При обновлении Windows</h2>
+<ol>
+<li>Запустите средство устранения неполадок: Параметры, «Обновление и безопасность», «Устранение неполадок», «Центр обновления Windows».</li>
+<li>Если не помогло, сбросьте компоненты обновления. В командной строке от имени администратора по очереди выполните: <strong>net stop wuauserv</strong>, <strong>net stop bits</strong>, затем переименуйте папки <strong>ren C:\Windows\SoftwareDistribution SoftwareDistribution.old</strong> и <strong>ren C:\Windows\System32\catroot2 catroot2.old</strong>, затем <strong>net start wuauserv</strong> и <strong>net start bits</strong>.</li>
+<li>Перезагрузите компьютер и повторите обновление.</li>
+<li>Временно отключите сторонний антивирус на время обновления.</li>
+<li>Проверьте системные файлы: <strong>sfc /scannow</strong>.</li>
+</ol>
+<h2>При активации Windows</h2>
+<ul>
+<li>Проверьте дату, время и часовой пояс: неверное время мешает активации.</li>
+<li>Запустите командную строку от имени администратора и выполните <strong>slmgr /ato</strong>.</li>
+<li>Запустите средство устранения неполадок активации: Параметры, «Обновление и безопасность», «Активация», «Устранение неполадок».</li>
+<li>Выполните <strong>sfc /scannow</strong>: повреждённые системные файлы часто вызывают эту ошибку.</li>
+</ul>
+<h2>При копировании или удалении файлов</h2>
+<ul>
+<li>Запустите программу от имени администратора.</li>
+<li>Проверьте права на папку: правой кнопкой, «Свойства», «Безопасность». У вашей учётной записи должно быть «Полный доступ» или «Изменение».</li>
+<li>Станьте владельцем: <strong>takeown /f "путь" /r /d y</strong>, затем <strong>icacls "путь" /grant Администраторы:F /t</strong> (в английской системе вместо «Администраторы» впишите <strong>Administrators</strong>).</li>
+<li>Закройте программы, которые могут использовать файл, и проверьте, не защищён ли он антивирусом.</li>
+</ul>
+<h2>Что общего</h2>
+<p>Во всех случаях система не пускает процесс к файлу, ключу реестра или службе. Если ничего не помогло, проверьте системные файлы: <a href="/oshibki/proverka-sistemy-windows-10-na-oshibki-polnoe-rukovodstvo/">проверка системы на ошибки</a>. Другие коды ошибок здесь не рассматриваются.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

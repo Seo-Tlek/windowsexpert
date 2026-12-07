@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Временные файлы Windows 10: папка Temp, очистка диска и что не трогать</title>
+  <meta name="description" content="Как удалить временные файлы пользователя и системы в Windows 10: папка Temp, очистка диска, Параметры. Что не стоит удалять вручную из C:\Windows.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/main/kak-udalit-vremennye-fajly-v-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Общее", "item": "https://windowsexpert.ru/main/"}, {"@type": "ListItem", "position": 3, "name": "Как удалить временные файлы в Windows 10", "item": "https://windowsexpert.ru/main/kak-udalit-vremennye-fajly-v-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/" class="is-on">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/main/">Общее</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как удалить временные файлы в Windows 10</span>
+    
+  
+</nav>
+  <h1>Как удалить временные файлы в Windows 10</h1>
+  <div class="slot" id="article-body"><p>Временные файлы создают программы и сама Windows: распаковка установщиков, промежуточные данные, отчёты. Обычно они удаляются сами, но иногда копятся и занимают гигабайты.</p>
+<h2>Способ 1. Параметры</h2>
+<ol>
+<li>Откройте Параметры (Win+I), «Система», «Память».</li>
+<li>Нажмите «Временные файлы».</li>
+<li>Отметьте «Временные файлы» и другие нужные пункты (корзина, файлы оптимизации доставки). Пункт «Загрузки» не отмечайте, если там нужные файлы.</li>
+<li>Нажмите «Удалить файлы».</li>
+</ol>
+<h2>Способ 2. Очистка диска</h2>
+<p>Нажмите Win+R, введите <strong>cleanmgr</strong>, выберите диск C и отметьте «Временные файлы», «Временные файлы интернета», «Эскизы» (по желанию). Для системных пунктов нажмите «Очистить системные файлы».</p>
+<h2>Способ 3. Папки Temp вручную</h2>
+<ul>
+<li><strong>Временные файлы пользователя:</strong> Win+R, введите <strong>%temp%</strong>, выделите всё (Ctrl+A) и удалите. Файлы, которые заняты программами, Windows пропустит: нажмите «Пропустить».</li>
+<li><strong>Системные:</strong> Win+R, введите <strong>temp</strong>, откроется C:\Windows\Temp. Для удаления нужны права администратора.</li>
+</ul>
+<p>Лучше закрыть все программы перед очисткой, чтобы удалить больше.</p>
+<h2>Что не удалять вручную</h2>
+<p>Не удаляйте файлы и папки внутри <strong>C:\Windows</strong>, кроме папки Temp. Особенно WinSxS, System32 и SoftwareDistribution: их содержимое нужно для работы и обновлений. Для очистки системных остатков используйте очистку диска.</p>
+<h2>Если файлы появляются снова</h2>
+<p>Это нормально: программы создают новые при работе. Если за короткое время набирается много гигабайт, проверьте, какая программа их создаёт (например, незавершённые загрузки или установщики).</p>
+<p>Кэш браузера и общую очистку диска разбирают другие страницы: <a href="/main/kak-ochistit-kesh-na-kompyutere-windows-10/">очистка кэша</a> и <a href="/nastroyka/ochistka-kompyutera-ot-musora-v-windows-10/">очистка от мусора</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Не открывается меню Пуск в Windows 10 и 11: решение</title>
+  <meta name="description" content="Кнопка Пуск не реагирует или меню не открывается? 7 способов исправить: перезапуск проводника, PowerShell, SFC и DISM, новый профиль. Работает в Windows 10 и 11.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/oshibki/ne-otkryvaetsya-menyu-pusk/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Ошибки", "item": "https://windowsexpert.ru/oshibki/"}, {"@type": "ListItem", "position": 3, "name": "Не открывается меню Пуск: что делать", "item": "https://windowsexpert.ru/oshibki/ne-otkryvaetsya-menyu-pusk/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/" class="is-on">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/oshibki/">Ошибки</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Не открывается меню Пуск: что делать</span>
+    
+  
+</nav>
+  <h1>Не открывается меню Пуск: что делать</h1>
+  <div class="slot" id="article-body"><p>Нажимаете кнопку «Пуск» или клавишу Win, а меню не появляется или сразу закрывается? Причина обычно в сбое проводника, повреждении системных файлов или неудачном обновлении.</p>
+<h2>1. Перезапустите проводник</h2>
+<p>Ctrl+Shift+Esc → «Проводник» → «Перезапустить».</p>
+<h2>2. Перезагрузите компьютер полностью</h2>
+<p>Отключите быстрый запуск (см. <a href="/performance/dolgo-zagruzhaetsya-kompyuter/">Долго загружается компьютер</a>) и выполните перезагрузку.</p>
+<h2>3. Перерегистрируйте приложения Пуска</h2>
+<p>Запустите PowerShell от администратора (Ctrl+Shift+Esc → «Файл» → «Запустить новую задачу» → <code>powershell</code> с правами администратора) и выполните:</p>
+<pre><code>Get-AppxPackage -AllUsers Microsoft.Windows.StartMenuExperienceHost | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register &quot;$($_.InstallLocation)\AppXManifest.xml&quot;}</code></pre>
+<p>Перезагрузите ПК.</p>
+<h2>4. Проверьте системные файлы</h2>
+<pre><code>sfc /scannow
+DISM /Online /Cleanup-Image /RestoreHealth</code></pre>
+<h2>5. Создайте нового пользователя</h2>
+<p>Через Win+R → <code>netplwiz</code> или командой:</p>
+<pre><code>net user TestUser Pass123 /add</code></pre>
+<p>Войдите под ним. Если Пуск работает, проблема в профиле старого пользователя: перенесите файлы.</p>
+<h2>6. Удалите последние обновления</h2>
+<p>Если Пуск сломался после обновления, удалите его в «Журнале обновлений».</p>
+<h2>7. Откат или восстановление</h2>
+<p>Используйте точку восстановления или функцию «Вернуть компьютер в исходное состояние» с сохранением файлов.</p>
+<h2>Что ещё проверить</h2>
+<ul><li>запущена ли служба «Служба Windows Search» и «Пользовательская служба Microsoft Store»;</li><li>не блокируют ли оболочку сторонние «твикеры» и программы смены интерфейса;</li><li>вирусы (полная проверка Microsoft Defender).</li></ul>
+<h2>Частые вопросы</h2>
+<p><strong>Win+X работает, а Пуск нет. Почему?</strong> Скорее всего, повреждён именно компонент StartMenuExperienceHost.</p>
+<p><strong>Поможет ли переустановка Windows?</strong> Это крайний вариант, сначала используйте способы выше.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

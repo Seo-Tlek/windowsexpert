@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оптимизация Windows 10 для слабых и мощных ПК</title>
+  <meta name="description" content="Как оптимизировать Windows 10: очистка, автозагрузка, эффекты, питание, драйверы, службы и обновления. Практические шаги без вреда для системы.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/performance/optimization-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Производительность", "item": "https://windowsexpert.ru/performance/"}, {"@type": "ListItem", "position": 3, "name": "Оптимизация Windows 10: как ускорить систему", "item": "https://windowsexpert.ru/performance/optimization-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/" class="is-on">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/performance/">Производительность</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Оптимизация Windows 10: как ускорить систему</span>
+    
+  
+</nav>
+  <h1>Оптимизация Windows 10: как ускорить систему</h1>
+  <div class="slot" id="article-body"><p>Со временем Windows 10 накапливает программы, службы и временные файлы, из-за чего начинает тормозить. Комплексная оптимизация делается за 30-40 минут.</p>
+<h2>Шаг 1. Обновления и драйверы</h2>
+<p>Установите все обновления, затем актуальные драйверы с сайтов производителей.</p>
+<h2>Шаг 2. Удалите лишнее</h2>
+<p>«Параметры» → «Приложения»: удалите неиспользуемые программы и тулбары. Для очистки временных файлов используйте «Очистка диска» (<code>cleanmgr</code>) и «Контроль памяти».</p>
+<h2>Шаг 3. Автозагрузка</h2>
+<p>Ctrl+Shift+Esc → «Автозагрузка», отключите лишнее. Подробнее: <a href="/performance/dolgo-zagruzhaetsya-kompyuter/">Долго загружается компьютер</a>.</p>
+<h2>Шаг 4. Питание</h2>
+<p>Выберите «Высокая производительность» или «Сбалансированная» на ноутбуке.</p>
+<h2>Шаг 5. Визуальные эффекты</h2>
+<p><code>sysdm.cpl</code> → «Дополнительно» → «Быстродействие» → отключите анимации, тени, прозрачность.</p>
+<h2>Шаг 6. Фоновые приложения</h2>
+<p>«Параметры» → «Конфиденциальность» → «Фоновые приложения»: отключите ненужные.</p>
+<h2>Шаг 7. Службы</h2>
+<p>Переведите малоиспользуемые службы в режим «Вручную». Безопасный список: <a href="/performance/otklyuchenie-nenuzhnyh-sluzhb-windows-10/">Отключение ненужных служб Windows 10</a>.</p>
+<h2>Шаг 8. Диск</h2>
+<p>HDD: дефрагментация, SSD: убедитесь, что включён TRIM (<code>fsutil behavior query DisableDeleteNotify</code> должно вернуть 0). См. <a href="/performance/defragmentation-disk/">Дефрагментация диска</a>.</p>
+<h2>Шаг 9. Проверка целостности</h2>
+<pre><code>sfc /scannow
+DISM /Online /Cleanup-Image /RestoreHealth</code></pre>
+<h2>Шаг 10. Защита от вирусов</h2>
+<p>Достаточно встроенного Microsoft Defender. Несколько антивирусов одновременно тормозят систему.</p>
+<h2>Шаг 11. Железо</h2>
+<p>Если после всех шагов система медленная, лучшие улучшения: SSD и 8-16 ГБ ОЗУ.</p>
+<h2>Чего избегать</h2>
+<ul><li>«чистильщиков реестра» и «ускорителей»;</li><li>кастомных сборок Windows с вырезанными компонентами;</li><li>отключения обновлений безопасности.</li></ul>
+<h2>Частые вопросы</h2>
+<p><strong>Что даёт больше всего эффекта?</strong> Замена HDD на SSD, затем чистка автозагрузки.</p>
+<p><strong>Нужно ли переустанавливать Windows?</strong> Если система «захламлена» годами, чистая установка иногда эффективнее.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

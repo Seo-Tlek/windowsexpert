@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Загрузочная флешка Windows 10: Media Creation Tool, Rufus, FAT32 или NTFS</title>
+  <meta name="description" content="Как записать загрузочную флешку Windows 10 официальной утилитой или Rufus, какую файловую систему и схему диска выбрать для UEFI и BIOS.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/main/kak-sdelat-zagruzochnuyu-fleshku-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Общее", "item": "https://windowsexpert.ru/main/"}, {"@type": "ListItem", "position": 3, "name": "Как сделать загрузочную флешку Windows 10", "item": "https://windowsexpert.ru/main/kak-sdelat-zagruzochnuyu-fleshku-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/" class="is-on">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/main/">Общее</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как сделать загрузочную флешку Windows 10</span>
+    
+  
+</nav>
+  <h1>Как сделать загрузочную флешку Windows 10</h1>
+  <div class="slot" id="article-body"><p>Нужна флешка от 8 ГБ. Все данные на ней будут удалены, поэтому сначала сохраните нужное.</p>
+<h2>Способ 1. Официальная утилита</h2>
+<ol>
+<li>Скачайте Media Creation Tool с сайта Microsoft.</li>
+<li>Запустите, примите условия, выберите «Создать установочный носитель для другого компьютера».</li>
+<li>Оставьте рекомендуемые параметры или снимите галочку и выберите язык, выпуск и архитектуру вручную.</li>
+<li>Выберите «USB-устройство флеш-памяти» и укажите флешку.</li>
+<li>Дождитесь окончания.</li>
+</ol>
+<h2>Способ 2. Rufus</h2>
+<ol>
+<li>Скачайте Rufus с официального сайта и запустите.</li>
+<li>В поле «Устройство» выберите флешку.</li>
+<li>Нажмите «Выбрать» и укажите ISO-образ Windows 10.</li>
+<li>Выберите схему раздела и целевую систему (см. ниже).</li>
+<li>Нажмите «Старт» и подтвердите стирание данных.</li>
+</ol>
+<h2>GPT или MBR, FAT32 или NTFS</h2>
+<ul>
+<li><strong>Компьютер с UEFI</strong> (почти всё, выпущенное после 2012 года): схема GPT, целевая система UEFI, файловая система FAT32.</li>
+<li><strong>Старый компьютер с BIOS:</strong> схема MBR, целевая система BIOS, файловая система NTFS.</li>
+</ul>
+<p>UEFI загружается с FAT32 без дополнительных настроек. С NTFS загрузка в UEFI работает только при специальной настройке или отключении Secure Boot. Rufus решает это сам: оставьте значения по умолчанию, и он подберёт нужное.</p>
+<h2>Как узнать, UEFI или BIOS</h2>
+<p>Нажмите Win+R, введите <strong>msinfo32</strong> и найдите строку «Режим BIOS»: она покажет «UEFI» или «Устаревший».</p>
+<h2>Что дальше</h2>
+<p>Чтобы загрузиться с флешки, нажмите клавишу выбора загрузки при включении (чаще F12, F11, Esc) либо войдите в BIOS. Установка с готовой флешки описана на странице <a href="/main/kak-ustanovit-windows-10-s-fleshki/">установка Windows 10 с флешки</a>. Если система уже стоит и нужно поставить её заново, смотрите <a href="/main/kak-pereustanovit-windows-10/">переустановка Windows 10</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

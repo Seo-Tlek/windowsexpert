@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Права администратора в Windows 10: как стать администратором и включить встроенную учётку</title>
+  <meta name="description" content="Как проверить, есть ли у вас права администратора, как сделать пользователя администратором, как включить встроенного администратора и почему держать его включённым не стоит.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/main/kak-poluchit-prava-administratora-v-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Общее", "item": "https://windowsexpert.ru/main/"}, {"@type": "ListItem", "position": 3, "name": "Как получить права администратора в Windows 10", "item": "https://windowsexpert.ru/main/kak-poluchit-prava-administratora-v-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/" class="is-on">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/main/">Общее</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как получить права администратора в Windows 10</span>
+    
+  
+</nav>
+  <h1>Как получить права администратора в Windows 10</h1>
+  <div class="slot" id="article-body"><p>Права администратора нужны для установки программ, изменения системных настроек и управления другими пользователями. Сначала проверьте, чего у вас нет.</p>
+<h2>Как проверить свои права</h2>
+<p>Откройте Параметры, «Учётные записи», «Ваши данные». Под вашим именем будет написано «Администратор» или нет. Тогда вы обычный пользователь.</p>
+<h2>Сделать пользователя администратором</h2>
+<p>Это можно сделать только из учётной записи с правами администратора.</p>
+<ol>
+<li>Откройте Параметры, «Учётные записи», «Семья и другие пользователи».</li>
+<li>Выберите нужного пользователя и нажмите «Изменить тип учётной записи».</li>
+<li>В списке выберите «Администратор» и нажмите «ОК».</li>
+</ol>
+<p>Или в командной строке от администратора: <strong>net localgroup Administrators ИмяПользователя /add</strong>.</p>
+<h2>Включить встроенную учётную запись администратора</h2>
+<p>В Windows есть скрытая учётная запись «Администратор». Включить её можно командой в командной строке от администратора:</p>
+<p><strong>net user administrator /active:yes</strong></p>
+<p>Она появится на экране входа. Задайте ей пароль: <strong>net user administrator *</strong>. Чтобы отключить, используйте <strong>net user administrator /active:no</strong>.</p>
+<h2>Почему не держать её включённой</h2>
+<ul>
+<li>Встроенный администратор работает без запросов контроля учётных записей: любая запущенная программа получает полный доступ.</li>
+<li>Если в ней открыть сомнительный файл, вредоносная программа получит все права сразу.</li>
+<li>Для повседневной работы безопаснее обычная учётная запись, а права нужны разово.</li>
+</ul>
+<p>Включайте её только для задачи (например, восстановить доступ или исправить профиль), затем снова отключайте.</p>
+<h2>Если у вас вообще нет доступа к администратору</h2>
+<p>Если вы забыли пароль единственной учётной записи или нет второй учётки с правами, просто так их не получить. Придётся восстанавливать доступ через учётную запись Майкрософт или переустанавливать систему.</p>
+<p>Запуск одной программы с повышенными правами описан отдельно: <a href="/main/kak-zapustit-programmu-ot-imeni-administratora-podrobnoe-rukovodstvo/">запуск от имени администратора</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

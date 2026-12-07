@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WMI Provider Host грузит процессор: что делать</title>
+  <meta name="description" content="WmiPrvSE.exe нагружает процессор в Windows 10 и 11? Объясняем, что такое WMI Provider Host, как найти виновника в журнале событий и устранить нагрузку.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/oshibki/wmi-provider-host/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Ошибки", "item": "https://windowsexpert.ru/oshibki/"}, {"@type": "ListItem", "position": 3, "name": "WMI Provider Host: что это и почему грузит процессор", "item": "https://windowsexpert.ru/oshibki/wmi-provider-host/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/" class="is-on">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/oshibki/">Ошибки</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>WMI Provider Host: что это и почему грузит процессор</span>
+    
+  
+</nav>
+  <h1>WMI Provider Host: что это и почему грузит процессор</h1>
+  <div class="slot" id="article-body"><p><strong>WMI Provider Host</strong> (<code>WmiPrvSE.exe</code>): системный процесс инструментария управления Windows (WMI). Через него программы и службы получают информацию о системе: оборудовании, температуре, сети. Короткие всплески нагрузки: нормально. Постоянные 20-100% говорят, что какая-то программа слишком часто обращается к WMI.</p>
+<h2>Можно ли отключить?</h2>
+<p>Нет, отключать или удалять его не рекомендуется: на WMI завязаны многие функции системы и сторонние программы.</p>
+<h2>Как исправить</h2>
+<h3>1. Перезапустите службу</h3>
+<p>Нажмите Win+R, введите <code>services.msc</code>, найдите «Инструментарий управления Windows», нажмите «Перезапустить».</p>
+<h3>2. Найдите виновника в журнале событий</h3>
+<ol><li>Откройте <code>eventvwr.msc</code>.</li><li>«Журналы приложений и служб» → Microsoft → Windows → WMI-Activity → Operational.</li><li>Найдите события «Ошибка» и посмотрите значение <code>ClientProcessId</code> или имя процесса.</li><li>Сопоставьте PID с процессом в «Диспетчере задач» (вкладка «Подробности»).</li></ol>
+<p>Чаще всего виноваты программы мониторинга, утилиты производителей ноутбуков, антивирусы, лаунчеры.</p>
+<h3>3. Чистая загрузка</h3>
+<p>Запустите <code>msconfig</code> → «Службы» → «Не отображать службы Майкрософт» → «Отключить все». Затем включайте службы группами, чтобы найти конфликтующую.</p>
+<h3>4. Проверьте системные файлы</h3>
+<pre><code>sfc /scannow
+DISM /Online /Cleanup-Image /RestoreHealth</code></pre>
+<h3>5. Проверьте на вирусы</h3>
+<p>Майнеры и шпионские программы часто используют WMI.</p>
+<h3>6. Обновите или удалите проблемное ПО</h3>
+<p>Обновите программу, которая обращается к WMI, либо уберите её из автозагрузки.</p>
+<h2>Частые вопросы</h2>
+<p><strong>Это вирус?</strong> Сам WmiPrvSE.exe: системный файл (<code>C:\Windows\System32\wbem</code>). Если он лежит в другом месте, это подозрительно.</p>
+<p><strong>Почему нагрузка вернулась после перезапуска?</strong> Значит, причина: стороннее приложение. Ищите его в журнале событий.</p>
+<p>См. также: <a href="/oshibki/sistemnye-preryvaniya-gruzyat-proczessor/">Системные прерывания грузят процессор</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

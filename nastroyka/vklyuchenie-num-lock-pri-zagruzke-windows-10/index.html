@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Num Lock сам выключается при загрузке: настройка BIOS и реестра InitialKeyboardIndicators</title>
+  <meta name="description" content="Как сделать, чтобы цифровая клавиатура была включена сразу при запуске, до входа в Windows: параметр в BIOS и значение в реестре.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/nastroyka/vklyuchenie-num-lock-pri-zagruzke-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Настройка", "item": "https://windowsexpert.ru/nastroyka/"}, {"@type": "ListItem", "position": 3, "name": "Как включить Num Lock при загрузке Windows 10", "item": "https://windowsexpert.ru/nastroyka/vklyuchenie-num-lock-pri-zagruzke-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/" class="is-on">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/nastroyka/">Настройка</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как включить Num Lock при загрузке Windows 10</span>
+    
+  
+</nav>
+  <h1>Как включить Num Lock при загрузке Windows 10</h1>
+  <div class="slot" id="article-body"><p>Если при включении компьютера Num Lock каждый раз выключен, и пароль с цифрами не вводится, проблема решается в двух местах: в BIOS и в реестре Windows. Начните с реестра, это проще.</p>
+<h2>Шаг 1. Реестр</h2>
+<ol>
+<li>Нажмите Win+R, введите <strong>regedit</strong>.</li>
+<li>Перейдите в <strong>HKEY_USERS\.DEFAULT\Control Panel\Keyboard</strong>.</li>
+<li>Найдите строковый параметр <strong>InitialKeyboardIndicators</strong>.</li>
+<li>Дважды нажмите на него и введите значение <strong>2</strong>.</li>
+<li>Перезагрузите компьютер.</li>
+</ol>
+<p>Значение <strong>0</strong> выключает Num Lock при запуске, значение <strong>2</strong> включает. Этот параметр влияет на экран входа в систему.</p>
+<p>Если Num Lock после входа снова выключается, откройте ту же ветку в <strong>HKEY_CURRENT_USER\Control Panel\Keyboard</strong> и задайте то же значение.</p>
+<h2>Если реестр не помогает: быстрый запуск</h2>
+<p>Из-за быстрого запуска Windows 10 часто «запоминает» состояние клавиатуры от прошлого сеанса или сбрасывает его. Часто помогает значение <strong>2147483650</strong> вместо <strong>2</strong>. Если и это не помогает, отключите быстрый запуск: инструкция на странице <a href="/nastroyka/kak-otklyuchit-bystryj-zapusk-v-windows-10/">как отключить быстрый запуск</a>.</p>
+<h2>Шаг 2. BIOS</h2>
+<p>На многих компьютерах Num Lock задаётся в BIOS и применяется до загрузки Windows.</p>
+<ol>
+<li>Войдите в BIOS при включении (обычно Del, F2 или F10). Как это сделать на Windows 10, написано на странице <a href="/main/kak-zajti-v-bios-na-windows-10/">как зайти в BIOS</a>.</li>
+<li>Найдите пункт «Bootup NumLock State», «NumLock» или «Keyboard NumLock State». Он находится на вкладках Boot, Advanced или Main.</li>
+<li>Поставьте значение «On» (Вкл.).</li>
+<li>Сохраните настройки (F10) и выйдите.</li>
+</ol>
+<p>На ноутбуках без цифрового блока такого пункта часто нет.</p>
+<h2>Чем это отличается от других настроек</h2>
+<p>Это не залипание клавиш и не раскладка клавиатуры. Тут речь только о том, в каком состоянии цифровая часть клавиатуры при включении компьютера.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

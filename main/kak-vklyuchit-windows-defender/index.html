@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Защитник Windows выключен: как включить защиту в реальном времени</title>
+  <meta name="description" content="Почему защитник Windows оказался выключен, как включить защиту в реальном времени и что делать, если его отключила другая программа или политика.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/main/kak-vklyuchit-windows-defender/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Общее", "item": "https://windowsexpert.ru/main/"}, {"@type": "ListItem", "position": 3, "name": "Как включить защитник Windows", "item": "https://windowsexpert.ru/main/kak-vklyuchit-windows-defender/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/" class="is-on">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/main/">Общее</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как включить защитник Windows</span>
+    
+  
+</nav>
+  <h1>Как включить защитник Windows</h1>
+  <div class="slot" id="article-body"><p>Защитник Windows (Microsoft Defender) это встроенный антивирус. Если он выключен, значок щита в трее будет с красным крестиком или предупреждением.</p>
+<h2>Как включить защиту в реальном времени</h2>
+<ol>
+<li>Откройте «Безопасность Windows» (введите это название в поиске меню Пуск).</li>
+<li>Выберите «Защита от вирусов и угроз».</li>
+<li>В блоке «Параметры защиты от вирусов и других угроз» нажмите «Управление настройками».</li>
+<li>Включите «Защита в режиме реального времени» и при желании «Облачная защита».</li>
+</ol>
+<p>Если рядом с этим пунктом нет переключателя, а написано «Это приложение управляется вашим поставщиком антивирусной программы», значит, установлен другой антивирус.</p>
+<h2>Откуда ещё его гасят</h2>
+<ul>
+<li><strong>Другой антивирус.</strong> При установке стороннего антивируса Защитник отключается сам. Пока он стоит, включить защитник нельзя. Если сторонний антивирус удалён, но защитник не включился, удалите его остатки фирменной утилитой удаления производителя и перезагрузитесь.</li>
+<li><strong>Политика.</strong> В Windows 10 Pro откройте <strong>gpedit.msc</strong>, раздел «Конфигурация компьютера», «Административные шаблоны», «Компоненты Windows», «Антивирусная программа Microsoft Defender», политика «Выключить антивирусную программу Microsoft Defender». Выберите «Не задано».</li>
+<li><strong>Реестр.</strong> В ветке <strong>HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender</strong> может стоять параметр <strong>DisableAntiSpyware</strong> со значением 1. Удалите его и перезагрузите компьютер. Перед правкой сделайте копию ветки.</li>
+<li><strong>«Твикеры» и скрипты</strong> для отключения слежки или защиты, оставляющие такие записи.</li>
+<li><strong>Защита от подделки</strong> (Tamper Protection) мешает программам менять параметры защитника. Это правильное поведение, отключать его не нужно.</li>
+</ul>
+<h2>Проверка службы</h2>
+<p>Нажмите Win+R, введите <strong>services.msc</strong>, найдите «Антивирусная программа Microsoft Defender» (WinDefend) и проверьте, что она запущена. Эту службу вручную часто изменить нельзя.</p>
+<p>О процессе Antimalware Service Executable, который относится к защитнику, читайте на странице <a href="/main/antimalware-service-executable/">что это за процесс</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

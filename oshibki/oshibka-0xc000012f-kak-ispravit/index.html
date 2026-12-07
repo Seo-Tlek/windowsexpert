@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ошибка 0xc000012f в Windows: как исправить</title>
+  <meta name="description" content="Ошибка 0xc000012f «Bad Image»: файл не предназначен для Windows или содержит ошибку. Причины и 7 способов исправления: Visual C++, SFC, DISM, откат обновлений.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/oshibki/oshibka-0xc000012f-kak-ispravit/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Ошибки", "item": "https://windowsexpert.ru/oshibki/"}, {"@type": "ListItem", "position": 3, "name": "Ошибка 0xc000012f: как исправить", "item": "https://windowsexpert.ru/oshibki/oshibka-0xc000012f-kak-ispravit/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/" class="is-on">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/oshibki/">Ошибки</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Ошибка 0xc000012f: как исправить</span>
+    
+  
+</nav>
+  <h1>Ошибка 0xc000012f: как исправить</h1>
+  <div class="slot" id="article-body"><p>Сообщение с кодом 0xc000012f (Bad Image) выглядит так: «Не предназначен для выполнения в Windows или содержит ошибку. Попробуйте установить программу еще раз». Появляется при запуске программы или после обновления Windows.</p>
+<h2>Почему возникает</h2>
+<ul><li>повреждён DLL-файл или исполняемый файл программы;</li><li>не установлены или повреждены библиотеки Visual C++ Redistributable;</li><li>неудачное обновление Windows;</li><li>программа скачана не полностью или повреждена антивирусом;</li><li>несовместимость битности (32/64 бит).</li></ul>
+<h2>Способы исправления</h2>
+<h3>1. Переустановите проблемную программу</h3>
+<p>В сообщении указан файл (например, <code>xxx.dll</code>). Удалите программу, скачайте новый дистрибутив с официального сайта и установите заново.</p>
+<h3>2. Переустановите Microsoft Visual C++</h3>
+<p>Удалите все пакеты «Microsoft Visual C++ Redistributable» через «Программы и компоненты» и установите свежие версии x86 и x64 с сайта Microsoft.</p>
+<h3>3. Проверьте системные файлы</h3>
+<p>Запустите командную строку от администратора:</p>
+<pre><code>sfc /scannow
+DISM /Online /Cleanup-Image /RestoreHealth</code></pre>
+<p>После завершения перезагрузите ПК.</p>
+<h3>4. Удалите проблемное обновление</h3>
+<p>Если ошибка появилась после обновления: «Параметры» → «Центр обновления Windows» → «Журнал обновлений» → «Удалить обновления». Удалите последнее и приостановите установку на 1-2 недели.</p>
+<h3>5. Используйте точку восстановления</h3>
+<p><code>rstrui.exe</code>: откатите систему на дату, когда всё работало.</p>
+<h3>6. Проверьте файл антивирусом</h3>
+<p>Если файл в карантине, восстановите его и добавьте программу в исключения. Проверьте источник скачивания.</p>
+<h3>7. Обновите Windows и драйверы</h3>
+<p>Установите последние накопительные обновления. Подробнее о проблемах с обновлениями: <a href="/oshibki/windows-modules-installer-worker-load-cpu-disk/">Windows Modules Installer Worker</a>.</p>
+<h2>Частые вопросы</h2>
+<p><strong>Нужно ли скачивать DLL с сайтов-сборников?</strong> Нет, это небезопасно. Используйте официальные установщики.</p>
+<p><strong>Ошибка появилась у игры. Что делать?</strong> Проверьте целостность файлов в Steam/Launcher и переустановите Visual C++ и DirectX.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

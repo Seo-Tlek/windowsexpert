@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разделение диска C на C и D в Windows 11 без программ</title>
+  <meta name="description" content="Пошагово: сжатие тома, создание нового тома, буква диска. И случаи, когда разделить диск не получается: BitLocker, раздел восстановления, мало места.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/nastroyka/kak-razdelit-disk-c-na-dva-diska-na-windows-11/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Настройка", "item": "https://windowsexpert.ru/nastroyka/"}, {"@type": "ListItem", "position": 3, "name": "Как разделить диск C на два диска в Windows 11", "item": "https://windowsexpert.ru/nastroyka/kak-razdelit-disk-c-na-dva-diska-na-windows-11/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/" class="is-on">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/nastroyka/">Настройка</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как разделить диск C на два диска в Windows 11</span>
+    
+  
+</nav>
+  <h1>Как разделить диск C на два диска в Windows 11</h1>
+  <div class="slot" id="article-body"><p>Чтобы из одного диска C получить C и D, не нужны сторонние программы: в Windows 11 есть «Управление дисками». Файлы при этом сохраняются, но копию важных данных всё равно лучше сделать заранее.</p>
+<h2>Шаг 1. Сжать том C</h2>
+<ol>
+<li>Нажмите Win+X и выберите «Управление дисками». Или Win+R и команда <strong>diskmgmt.msc</strong>.</li>
+<li>Найдите в нижней части окна раздел C, нажмите на него правой кнопкой и выберите «Сжать том».</li>
+<li>В поле «Размер сжимаемого пространства» введите, сколько мегабайт отдать под новый диск. 100 ГБ это примерно 102400 МБ.</li>
+<li>Нажмите «Сжать».</li>
+</ol>
+<p>После сжатия рядом с C появится чёрная область «Не распределена».</p>
+<h2>Шаг 2. Создать новый том</h2>
+<ol>
+<li>Нажмите на нераспределённую область правой кнопкой, «Создать простой том».</li>
+<li>В мастере нажмите «Далее», размер оставьте по умолчанию.</li>
+<li>Выберите букву диска, например D.</li>
+<li>Файловая система NTFS, метку тома задайте любую, например «Данные». Нажмите «Готово».</li>
+</ol>
+<p>Диск D появится в проводнике.</p>
+<h2>Сколько оставить системному диску</h2>
+<p>Для Windows 11 с программами оставьте на C не менее 80 ГБ. Системе нужно место для обновлений, файла подкачки и временных файлов.</p>
+<h2>Когда сжать том не получается</h2>
+<ul>
+<li><strong>Мало свободного места.</strong> Сжать можно только то, что не занято. Освободите место, прежде чем начинать.</li>
+<li><strong>Максимум сжатия меньше, чем вы ожидали.</strong> Обычно мешают неперемещаемые файлы: файл подкачки, гибернация, теневые копии. Временно отключите гибернацию командой <strong>powercfg /h off</strong> и повторите.</li>
+<li><strong>После C стоит раздел восстановления.</strong> Расширять C в этом случае нельзя, но для создания нового диска из свободного места это не мешает.</li>
+<li><strong>Включён BitLocker.</strong> Сначала нужно приостановить шифрование, иначе операция может не пройти.</li>
+</ul>
+<h2>Если диск D пропал</h2>
+<p>Если вы создали диск, а потом он исчез из проводника, смотрите страницу про <a href="/oshibki/propal-disk-d-na-windows-10/">пропавший диск D</a>. Общий обзор управления дисками есть на странице <a href="/nastroyka/upravlenie-diskami-v-windows-11-polnoe-rukovodstvo/">Управление дисками в Windows 11</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

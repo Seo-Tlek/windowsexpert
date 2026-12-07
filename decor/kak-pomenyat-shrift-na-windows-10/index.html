@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Системный шрифт Windows 10: как заменить Segoe UI и как вернуть обратно</title>
+  <meta name="description" content="Как сменить шрифт интерфейса Windows 10 (а не шрифт в Word), что ломается из-за неудачных reg-файлов и как вернуть стандартный Segoe UI.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/decor/kak-pomenyat-shrift-na-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Оформление", "item": "https://windowsexpert.ru/decor/"}, {"@type": "ListItem", "position": 3, "name": "Как поменять шрифт интерфейса в Windows 10", "item": "https://windowsexpert.ru/decor/kak-pomenyat-shrift-na-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/" class="is-on">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/decor/">Оформление</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как поменять шрифт интерфейса в Windows 10</span>
+    
+  
+</nav>
+  <h1>Как поменять шрифт интерфейса в Windows 10</h1>
+  <div class="slot" id="article-body"><p>Речь о шрифте меню, окон и проводника. В Параметрах Windows 10 такой настройки нет: можно менять только размер текста. Шрифт заменяется через реестр, и делать это нужно аккуратно.</p>
+<h2>Что можно изменить штатно</h2>
+<p>Размер текста меняется в Параметрах: «Специальные возможности», «Дисплей», «Увеличить текст». Общий масштаб интерфейса меняется в «Система», «Дисплей», «Масштаб». Сам шрифт этим не меняется.</p>
+<h2>Как заменить шрифт через реестр</h2>
+<ol>
+<li>Установите нужный шрифт, как описано на странице <a href="/main/kak-ustanovit-shrifty/">как установить шрифт</a>. Запомните его точное название, например «Verdana».</li>
+<li>Нажмите Win+R, введите <strong>regedit</strong> и сохраните экспорт ветки.</li>
+<li>Перейдите в <strong>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes</strong>.</li>
+<li>Создайте строковый параметр с именем <strong>Segoe UI</strong> и значением, равным названию вашего шрифта.</li>
+<li>Выйдите из системы и войдите снова (или перезагрузите компьютер).</li>
+</ol>
+<p>Система будет подставлять ваш шрифт везде, где использовался Segoe UI.</p>
+<h2>Что ломается при неудачной правке</h2>
+<p>Часто в интернете предлагают reg-файлы, которые удаляют записи о Segoe UI из ветки <strong>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts</strong>. Если шрифт замены не поддерживает кириллицу или символы, в интерфейсе появятся квадраты и «кракозябры», а часть значков пропадёт. Такой файл перед запуском откройте в блокноте и посмотрите, что он делает.</p>
+<h2>Как вернуть Segoe UI</h2>
+<ol>
+<li>Удалите созданный параметр <strong>Segoe UI</strong> в ветке FontSubstitutes.</li>
+<li>Проверьте, что в ветке Fonts сохранились записи, например «Segoe UI (TrueType)» со значением <strong>segoeui.ttf</strong>, «Segoe UI Bold (TrueType)» со значением <strong>segoeuib.ttf</strong>, «Segoe UI Italic (TrueType)» со значением <strong>segoeuii.ttf</strong>, «Segoe UI Light (TrueType)» со значением <strong>segoeuil.ttf</strong>, «Segoe UI Semibold (TrueType)» со значением <strong>seguisb.ttf</strong>, «Segoe UI Symbol (TrueType)» со значением <strong>seguisym.ttf</strong>. Если записи удалены, создайте их заново.</li>
+<li>Перезагрузите компьютер.</li>
+</ol>
+<h2>Если интерфейс совсем сломался</h2>
+<p>Откатите систему на точку восстановления: <a href="/nastroyka/kak-sdelat-otkat-sistemy-v-windows-10/">как сделать откат системы</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

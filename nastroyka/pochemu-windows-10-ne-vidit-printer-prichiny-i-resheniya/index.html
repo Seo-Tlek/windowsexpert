@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows 10 не видит принтер: подключение, драйвер, служба печати и очередь</title>
+  <meta name="description" content="Принтер включён, но Windows 10 его не показывает. Проверяем по шагам: USB и Wi-Fi, добавление вручную, драйвер, служба Spooler и очередь печати.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/nastroyka/pochemu-windows-10-ne-vidit-printer-prichiny-i-resheniya/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Настройка", "item": "https://windowsexpert.ru/nastroyka/"}, {"@type": "ListItem", "position": 3, "name": "Почему Windows 10 не видит принтер и что делать", "item": "https://windowsexpert.ru/nastroyka/pochemu-windows-10-ne-vidit-printer-prichiny-i-resheniya/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/" class="is-on">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/nastroyka/">Настройка</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Почему Windows 10 не видит принтер и что делать</span>
+    
+  
+</nav>
+  <h1>Почему Windows 10 не видит принтер и что делать</h1>
+  <div class="slot" id="article-body"><p>Идите по шагам сверху вниз: сначала самое простое, в конце служба печати. Большинство случаев решается на первых трёх шагах.</p>
+<h2>Шаг 1. Проверьте подключение</h2>
+<ul>
+<li><strong>USB:</strong> вставьте кабель в другой порт, лучше напрямую в компьютер, без разветвителя. Проверьте сам кабель, если есть другой.</li>
+<li><strong>Wi-Fi или сеть:</strong> убедитесь, что принтер и компьютер подключены к одной сети. Распечатайте на принтере страницу с настройками сети и проверьте IP-адрес.</li>
+<li>Выключите принтер и компьютер на минуту, включите снова.</li>
+</ul>
+<h2>Шаг 2. Добавьте принтер вручную</h2>
+<ol>
+<li>Откройте Параметры (Win+I), «Устройства», «Принтеры и сканеры».</li>
+<li>Нажмите «Добавить принтер или сканер» и дождитесь поиска.</li>
+<li>Если принтер не нашёлся, нажмите «Необходимый принтер отсутствует в списке» и выберите добавление по TCP/IP-адресу или как локального принтера.</li>
+</ol>
+<h2>Шаг 3. Драйвер</h2>
+<p>Скачайте драйвер с сайта производителя по точной модели принтера и установите. Перед этим удалите старый: в «Принтерах и сканерах» выберите принтер, «Удалить устройство». Универсальные драйверы Windows часто работают без части функций или вообще не подходят.</p>
+<h2>Шаг 4. Служба печати</h2>
+<ol>
+<li>Нажмите Win+R, введите <strong>services.msc</strong>.</li>
+<li>Найдите «Диспетчер печати» (Print Spooler).</li>
+<li>Если она остановлена, нажмите правой кнопкой и выберите «Запустить». Тип запуска должен быть «Автоматически».</li>
+<li>Если служба запускается и сразу останавливается, очистите очередь (следующий шаг).</li>
+</ol>
+<h2>Шаг 5. Очередь печати</h2>
+<p>Застрявшее задание может блокировать печать. Остановите службу «Диспетчер печати», откройте папку <strong>C:\Windows\System32\spool\PRINTERS</strong>, удалите всё содержимое (саму папку не удаляйте) и запустите службу снова.</p>
+<h2>Что ещё проверить</h2>
+<ul>
+<li>Не стоит ли у принтера статус «Автономная работа» (в окне очереди печати, меню «Принтер»).</li>
+<li>Не выбран ли принтер по умолчанию другой.</li>
+<li>Включено ли сетевое обнаружение: Параметры, «Сеть и Интернет», «Параметры общего доступа» (панель управления, «Центр управления сетями»).</li>
+</ul>
+<p>Это именно проблема поиска и настройки устройства, а не код ошибки из Центра обновления Windows.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

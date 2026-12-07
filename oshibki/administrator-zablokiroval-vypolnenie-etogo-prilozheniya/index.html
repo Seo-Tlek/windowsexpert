@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ошибка «Администратор заблокировал выполнение этого приложения»: SmartScreen, подпись и политика</title>
+  <meta name="description" content="Почему Windows пишет «Администратор заблокировал выполнение этого приложения», как запустить свой файл и когда блокировку лучше не обходить.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/oshibki/administrator-zablokiroval-vypolnenie-etogo-prilozheniya/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Ошибки", "item": "https://windowsexpert.ru/oshibki/"}, {"@type": "ListItem", "position": 3, "name": "«Администратор заблокировал выполнение этого приложения»: как исправить", "item": "https://windowsexpert.ru/oshibki/administrator-zablokiroval-vypolnenie-etogo-prilozheniya/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/" class="is-on">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/oshibki/">Ошибки</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>«Администратор заблокировал выполнение этого приложения»: как исправить</span>
+    
+  
+</nav>
+  <h1>«Администратор заблокировал выполнение этого приложения»: как исправить</h1>
+  <div class="slot" id="article-body"><p>Это окно появляется при запуске программы или установщика. Windows считает файл небезопасным или он нарушает политику, и блокирует его. Главное сначала понять причину: блокировка защищает вас.</p>
+<h2>Откуда берётся</h2>
+<ul>
+<li><strong>Просрочена или повреждена цифровая подпись файла.</strong> Часто так бывает у старых драйверов и установщиков.</li>
+<li><strong>SmartScreen.</strong> Файл скачан из интернета и не имеет известной репутации.</li>
+<li><strong>Политика.</strong> Ограничения запуска программ (AppLocker, политики ограниченного использования) заданы вами, антивирусом или администратором компьютера.</li>
+<li><strong>Файл помечен как скачанный</strong> и заблокирован системой.</li>
+</ul>
+<h2>Если файл ваш и вы ему доверяете</h2>
+<ol>
+<li><strong>Разблокируйте файл.</strong> Нажмите на нём правой кнопкой, «Свойства». Внизу вкладки «Общие» поставьте галочку «Разблокировать» и нажмите «ОК».</li>
+<li><strong>Проверьте подпись.</strong> На вкладке «Цифровые подписи» посмотрите, подписан ли файл и действительна ли подпись.</li>
+<li><strong>Запустите из командной строки.</strong> Откройте командную строку от имени администратора, перетащите файл в окно и нажмите Enter.</li>
+</ol>
+<h2>SmartScreen</h2>
+<p>Если блокирует SmartScreen, окно обычно имеет ссылку «Подробнее» и кнопку «Выполнить в любом случае». Постоянное отключение: Безопасность Windows, «Управление приложениями и браузером», «Параметры защиты на основе репутации». Отключайте только на время установки конкретной программы и включайте обратно.</p>
+<h2>Если блокирует политика</h2>
+<p>Если вы или программа создали правило, проверьте <strong>gpedit.msc</strong>, раздел «Конфигурация компьютера», «Конфигурация Windows», «Параметры безопасности», «Политики управления приложениями» и «Политики ограниченного использования программ». Удалите ненужные правила. Если компьютер рабочий, обращайтесь к администратору.</p>
+<h2>Когда обходить блокировку не нужно</h2>
+<p>Если файл из неизвестного источника, прислан по почте или в мессенджере неожиданно, а подпись недействительна, лучше не запускать его: это самый частый путь заражения. Проверьте файл антивирусом и скачайте программу с официального сайта.</p>
+<p>Запуск от имени администратора это другая тема: <a href="/main/kak-zapustit-programmu-ot-imeni-administratora-podrobnoe-rukovodstvo/">как запустить программу от имени администратора</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

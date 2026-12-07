@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отключение магазина Microsoft Store: для одного пользователя и через политику</title>
+  <meta name="description" content="Как убрать Microsoft Store в Windows 10 и 11 для одной учётной записи или заблокировать его политикой, где это возможно, и что после этого перестанет ставиться.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/nastroyka/kak-otklyuchit-windows-store/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Настройка", "item": "https://windowsexpert.ru/nastroyka/"}, {"@type": "ListItem", "position": 3, "name": "Как отключить Microsoft Store в Windows 10 и 11", "item": "https://windowsexpert.ru/nastroyka/kak-otklyuchit-windows-store/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/" class="is-on">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/nastroyka/">Настройка</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как отключить Microsoft Store в Windows 10 и 11</span>
+    
+  
+</nav>
+  <h1>Как отключить Microsoft Store в Windows 10 и 11</h1>
+  <div class="slot" id="article-body"><p>Отключить магазин можно мягко, только для вашего пользователя, или жёстко, политикой для всех. Второй путь работает не во всех выпусках Windows.</p>
+<h2>Мягкий способ: удалить приложение</h2>
+<p>Откройте PowerShell от имени администратора и введите:</p>
+<p><strong>Get-AppxPackage *WindowsStore* | Remove-AppxPackage</strong></p>
+<p>Магазин исчезнет из меню Пуск для текущего пользователя. Это обратимо.</p>
+<h2>Жёсткий способ: политика</h2>
+<p>В Windows 10 и 11 Pro откройте <strong>gpedit.msc</strong>, перейдите в «Конфигурация компьютера», «Административные шаблоны», «Компоненты Windows», «Магазин» и включите политику «Отключить приложение Store». В реестре ей соответствует параметр DWORD <strong>RemoveWindowsStore</strong> со значением 1 в ветке <strong>HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\WindowsStore</strong>.</p>
+<p>Важная оговорка: в новых сборках Windows эта политика гарантированно работает только в выпусках Enterprise и Education. В Pro и Домашней магазин может остаться доступным даже после включения политики. Если нужна гарантия, используйте семейные настройки или ограничения через учётную запись ребёнка.</p>
+<h2>Как вернуть магазин</h2>
+<p>Если вы удаляли приложение командой, восстановите его так:</p>
+<p><strong>Get-AppxPackage -AllUsers Microsoft.WindowsStore | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml"}</strong></p>
+<p>Если вы включали политику, верните ей значение «Не задано» или удалите параметр в реестре.</p>
+<h2>Что перестанет работать</h2>
+<ul>
+<li>Установка и обновление приложений из магазина.</li>
+<li>Покупки игр и приложений.</li>
+<li>Автоматическое обновление встроенных программ, например Калькулятора и Фотографий.</li>
+</ul>
+<p>Программы, установленные обычным установщиком с сайта, продолжат работать.</p>
+<h2>Если магазин просто не открывается</h2>
+<p>Это другая ситуация: ничего отключать не нужно, нужно исправить. Причины и способы описаны на странице <a href="/oshibki/ne-otkryvaetsya-microsoft-store/">магазин Microsoft Store не открывается</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Диск 100 процентов в диспетчере задач: SysMain, поиск Windows, антивирус и драйвер контроллера</title>
+  <meta name="description" content="Что делать, если в диспетчере задач диск стабильно загружен на 100 процентов: найти процесс, отключить SysMain и индексирование, проверить антивирус, драйвер и состояние диска.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/oshibki/chto-delat-esli-disk-zagruzhen-na-100-proczentov-v-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Ошибки", "item": "https://windowsexpert.ru/oshibki/"}, {"@type": "ListItem", "position": 3, "name": "Диск загружен на 100 процентов в Windows 10: что делать", "item": "https://windowsexpert.ru/oshibki/chto-delat-esli-disk-zagruzhen-na-100-proczentov-v-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/" class="is-on">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/oshibki/">Ошибки</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Диск загружен на 100 процентов в Windows 10: что делать</span>
+    
+  
+</nav>
+  <h1>Диск загружен на 100 процентов в Windows 10: что делать</h1>
+  <div class="slot" id="article-body"><p>Если диск постоянно занят на 100 процентов, компьютер тормозит, окна открываются с задержкой, а программы подвисают. Особенно часто это бывает на жёстких дисках. Нужно найти, что именно нагружает диск.</p>
+<h2>1. Найдите процесс</h2>
+<ol>
+<li>Нажмите Ctrl+Shift+Esc, вкладка «Процессы».</li>
+<li>Нажмите на заголовок столбца «Диск», чтобы отсортировать по нагрузке.</li>
+<li>Посмотрите, какой процесс стоит наверху.</li>
+</ol>
+<p>Если это браузер, торрент-клиент или программа обновления, закройте или настройте её. Если процесс системный, переходите к следующим шагам.</p>
+<h2>2. Отключите SysMain (Superfetch)</h2>
+<p>Эта служба предзагружает программы в память и на старых жёстких дисках сама может загружать диск. Нажмите Win+R, введите <strong>services.msc</strong>, найдите «SysMain», дважды нажмите, нажмите «Остановить» и для типа запуска выберите «Отключена». Проверьте, снизилась ли нагрузка.</p>
+<h2>3. Отключите индексирование поиска</h2>
+<p>В том же списке найдите «Windows Search», остановите и поставьте тип запуска «Отключена». Поиск по файлам будет работать медленнее, но диск разгрузится.</p>
+<h2>4. Проверьте антивирус и Защитник</h2>
+<p>Полная проверка диска нагружает его на время. Подождите окончания или настройте проверку на ночь. Если нагрузка идёт от защитника постоянно, смотрите <a href="/oshibki/antimalware-service-executable-gruzit-pamyat-prichiny-i-resheniya/">Antimalware Service Executable грузит память и диск</a>.</p>
+<h2>5. Проверьте драйвер контроллера</h2>
+<p>Известная причина на некоторых компьютерах: сбой драйвера контроллера SATA (<strong>storahci.sys</strong>) из-за режима прерываний MSI. В диспетчере устройств раскройте «Контроллеры IDE ATA/ATAPI», откройте «Стандартный контроллер SATA AHCI», вкладка «Сведения», свойство «Путь к экземпляру устройства». В реестре перейдите в <strong>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\путь_из_свойства\Device Parameters\Interrupt Management\MessageSignaledInterruptProperties</strong> и измените параметр <strong>MSISupported</strong> на 0. Сохраните экспорт ветки перед правкой и перезагрузитесь.</p>
+<h2>6. Проверьте состояние диска</h2>
+<p>Установите CrystalDiskInfo и посмотрите состояние: «Хорошо», «Тревога» или «Плохо». При статусе «Тревога» делайте копию данных и меняйте диск. Выполните также <strong>chkdsk C: /f</strong>.</p>
+<h2>7. Самое действенное</h2>
+<p>Замена жёсткого диска на SSD почти всегда полностью решает проблему на старом компьютере.</p>
+<p>Здесь нет общей чистки диска от мусора и разбора ситуации, когда тормозит весь ноутбук.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

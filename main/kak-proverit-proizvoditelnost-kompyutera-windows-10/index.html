@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка производительности компьютера Windows 10 встроенными средствами</title>
+  <meta name="description" content="Как оценить скорость компьютера без сторонних программ: диспетчер задач, монитор ресурсов, индекс производительности через PowerShell и отчёт системы.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/main/kak-proverit-proizvoditelnost-kompyutera-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Общее", "item": "https://windowsexpert.ru/main/"}, {"@type": "ListItem", "position": 3, "name": "Как проверить производительность компьютера в Windows 10", "item": "https://windowsexpert.ru/main/kak-proverit-proizvoditelnost-kompyutera-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/" class="is-on">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/main/">Общее</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как проверить производительность компьютера в Windows 10</span>
+    
+  
+</nav>
+  <h1>Как проверить производительность компьютера в Windows 10</h1>
+  <div class="slot" id="article-body"><p>Оценить производительность можно встроенными средствами. Они показывают, где именно упирается компьютер: в процессор, память или диск.</p>
+<h2>Диспетчер задач</h2>
+<p>Нажмите Ctrl+Shift+Esc и откройте вкладку «Производительность». Слева вкладки «ЦП», «Память», «Диск», «Ethernet» или «Wi-Fi», «Графический процессор».</p>
+<ul>
+<li><strong>ЦП:</strong> загрузка и скорость процессора. Постоянные 90-100 процентов при обычной работе говорят о нехватке мощности или о «прожорливом» процессе.</li>
+<li><strong>Память:</strong> занято и доступно. Если занято более 85-90 процентов, компьютер начинает использовать файл подкачки и замедляется.</li>
+<li><strong>Диск:</strong> время активности. Постоянные 100 процентов, особенно на жёстком диске, делают систему вялой.</li>
+</ul>
+<h2>Монитор ресурсов</h2>
+<p>Нажмите Win+R, введите <strong>resmon</strong>. Вкладки «ЦП», «Память», «Диск» и «Сеть» показывают, какие процессы используют ресурсы прямо сейчас, подробнее, чем диспетчер задач.</p>
+<h2>Индекс производительности через PowerShell</h2>
+<p>Прежнего индекса «Windows 7» в интерфейсе уже нет, но его можно получить командой. В PowerShell от администратора введите:</p>
+<ol>
+<li><strong>winsat formal</strong> (тест идёт несколько минут, не пользуйтесь компьютером).</li>
+<li><strong>Get-CimInstance Win32_WinSAT</strong>.</li>
+</ol>
+<p>В ответе будут оценки процессора, памяти, графики и диска от 1 до 9,9. Чем выше значение, тем лучше. Самая низкая оценка показывает слабое место.</p>
+<h2>Отчёт о работе системы</h2>
+<p>Нажмите Win+R, введите <strong>perfmon /report</strong> и подождите около минуты. Программа соберёт отчёт с предупреждениями и рекомендациями.</p>
+<h2>Как прочитать результат</h2>
+<ul>
+<li>Один ресурс стабильно загружен до предела, а другие свободны: узкое место найдено.</li>
+<li>Всё загружено умеренно, а компьютер тормозит: ищите причину не в железе, а в программах или драйверах.</li>
+</ul>
+<p>Эта страница про измерение. Что делать, чтобы работало быстрее, описано в другом месте: <a href="/performance/uskorit-rabotu-kompyutera/">как ускорить работу компьютера</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

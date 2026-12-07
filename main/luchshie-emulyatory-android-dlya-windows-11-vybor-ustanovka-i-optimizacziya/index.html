@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Эмуляторы Android для Windows 11: BlueStacks, LDPlayer и другие, виртуализация и Hyper-V</title>
+  <meta name="description" content="Сравнение эмуляторов Android на Windows 11: кому какой подходит, сколько памяти нужно, как включить виртуализацию в BIOS и что делать, если эмулятор ругается на Hyper-V или WHPX.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/main/luchshie-emulyatory-android-dlya-windows-11-vybor-ustanovka-i-optimizacziya/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Общее", "item": "https://windowsexpert.ru/main/"}, {"@type": "ListItem", "position": 3, "name": "Эмуляторы Android для Windows 11: какой выбрать и как настроить", "item": "https://windowsexpert.ru/main/luchshie-emulyatory-android-dlya-windows-11-vybor-ustanovka-i-optimizacziya/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/" class="is-on">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/main/">Общее</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Эмуляторы Android для Windows 11: какой выбрать и как настроить</span>
+    
+  
+</nav>
+  <h1>Эмуляторы Android для Windows 11: какой выбрать и как настроить</h1>
+  <div class="slot" id="article-body"><p>Эмулятор запускает Android-приложения и игры в окне на компьютере. Выбор зависит от задачи: игры, тестирование приложений или просто мессенджер.</p>
+<h2>Какой выбрать</h2>
+<ul>
+<li><strong>BlueStacks</strong> самый известный, много настроек для игр: раскладка клавиш, мультиоконность. Требует больше ресурсов.</li>
+<li><strong>LDPlayer</strong> лёгкий и быстрый, подходит для слабых компьютеров и игр.</li>
+<li><strong>MEmu</strong> похож на LDPlayer, можно запускать несколько копий.</li>
+<li><strong>Эмулятор Android Studio</strong> для тех, кто проверяет собственные приложения. Для обычных игр он неудобен.</li>
+<li><strong>Google Play Games для ПК</strong> запускает избранные игры официально, но список ограничен.</li>
+</ul>
+<h2>Сколько памяти нужно</h2>
+<p>Минимум 4 ГБ оперативной памяти, комфортно 8 ГБ и больше. Каждый запущенный экземпляр эмулятора занимает ещё 2-4 ГБ, поэтому одновременно держите открытыми не больше одного-двух.</p>
+<h2>Включение виртуализации</h2>
+<p>Эмуляторы работают заметно быстрее с аппаратной виртуализацией. Проверьте её в диспетчере задач (Ctrl+Shift+Esc), вкладка «Производительность», «ЦП»: в нижней части должно быть «Виртуализация: Включено».</p>
+<p>Если выключено, перезагрузитесь в BIOS (<a href="/main/kak-zajti-v-bios-na-windows-10/">как зайти в BIOS</a>) и включите Intel Virtualization Technology (VT-x) или SVM Mode на процессорах AMD.</p>
+<h2>Если эмулятор ругается на Hyper-V или WHPX</h2>
+<ol>
+<li>Нажмите Win+R, введите <strong>optionalfeatures</strong>.</li>
+<li>Включите «Платформа низкоуровневой оболочки Windows» (Windows Hypervisor Platform) и «Платформа виртуальной машины».</li>
+<li>Нажмите «ОК» и перезагрузите компьютер.</li>
+</ol>
+<p>Если эмулятор или другая программа виртуализации конфликтует с Hyper-V, используйте версию эмулятора с поддержкой Hyper-V, которую предлагает сам разработчик, или отключите Hyper-V. Подробнее о компонентах: <a href="/nastroyka/vklyuchenie-i-otklyuchenie-komponentov-windows-10/">включение компонентов Windows</a>.</p>
+<h2>Как ускорить эмулятор</h2>
+<ul>
+<li>В настройках эмулятора выделите 2-4 ядра процессора и 3-4 ГБ памяти.</li>
+<li>Выберите графический режим DirectX или OpenGL по рекомендации разработчика.</li>
+<li>Добавьте папку эмулятора в исключения антивируса.</li>
+</ul>
+<p>Если вам нужны приложения именно средствами Windows, без стороннего эмулятора, читайте <a href="/main/kak-ustanovit-android-prilozheniya-na-windows-11/">как установить Android-приложения на Windows 11</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

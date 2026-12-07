@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Перенос Windows 10 на SSD: клонирование диска, размер накопителя и загрузка с нового диска</title>
+  <meta name="description" content="Как перенести Windows 10 с жёсткого диска на SSD клонированием, какой размер SSD нужен, как загрузиться с нового диска и почему старый HDD лучше сначала отключить.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/main/perenos-windows-s-hdd-na-ssd/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Общее", "item": "https://windowsexpert.ru/main/"}, {"@type": "ListItem", "position": 3, "name": "Как перенести Windows 10 на SSD без переустановки", "item": "https://windowsexpert.ru/main/perenos-windows-s-hdd-na-ssd/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/" class="is-on">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/main/">Общее</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как перенести Windows 10 на SSD без переустановки</span>
+    
+  
+</nav>
+  <h1>Как перенести Windows 10 на SSD без переустановки</h1>
+  <div class="slot" id="article-body"><p>Клонирование копирует разделы со старого диска на новый вместе с системой, программами и файлами. Переустанавливать ничего не нужно.</p>
+<h2>Что понадобится</h2>
+<ul>
+<li>SSD, на который помещается всё, что занято на старом диске. Он не обязательно должен быть равен размеру HDD: важен реально используемый объём. Очистите диск от мусора перед переносом.</li>
+<li>Подключение SSD: свободный порт SATA или переходник SATA-USB для ноутбука.</li>
+<li>Программа клонирования. Подойдут Macrium Reflect, Clonezilla, AOMEI Backupper, MiniTool Partition Wizard. У производителей SSD есть собственные утилиты (Samsung Data Migration, Acronis для Crucial и других). Скачивайте с официальных сайтов.</li>
+</ul>
+<h2>Шаг 1. Подготовка</h2>
+<ol>
+<li>Сделайте резервную копию важных файлов.</li>
+<li>Подключите SSD к компьютеру и убедитесь, что он виден в «Управлении дисками».</li>
+<li>Если SSD новый, инициализировать его не нужно: программа клонирования сделает это сама.</li>
+</ol>
+<h2>Шаг 2. Клонирование</h2>
+<ol>
+<li>Запустите программу и выберите «Клонировать диск».</li>
+<li>Источник: старый HDD, назначение: новый SSD.</li>
+<li>Включите настройку подгонки разделов под размер нового диска, если такая есть.</li>
+<li>Запустите процесс. Время зависит от объёма и скорости, обычно от 20 минут до пары часов.</li>
+</ol>
+<h2>Шаг 3. Загрузка с SSD</h2>
+<ol>
+<li>Выключите компьютер и отключите старый HDD (или физически, или выставите в BIOS загрузку с SSD первой).</li>
+<li>Если вы заменяете диск в ноутбуке, установите SSD на место старого.</li>
+<li>Включите компьютер: Windows должна загрузиться с нового диска.</li>
+<li>Убедитесь, что всё работает, и только после этого подключайте старый диск как дополнительный и очищайте его.</li>
+</ol>
+<p>Схема диска (MBR или GPT) и режим BIOS (Legacy или UEFI) должны совпадать с исходными, иначе система не загрузится. Программа клонирования обычно сохраняет схему, а режим в BIOS не меняйте.</p>
+<h2>После переноса</h2>
+<p>Проверьте, что включён режим AHCI и работает TRIM: <a href="/nastroyka/ssd-v-windows-10/">настройка SSD в Windows 10</a>. Дефрагментацию не запускайте.</p>
+<h2>Чистая установка вместо клонирования</h2>
+<p>Если старая система была нестабильной, лучше установить Windows на SSD с нуля: это даёт чистую систему без накопленных проблем. Но тогда придётся заново ставить программы и переносить файлы.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

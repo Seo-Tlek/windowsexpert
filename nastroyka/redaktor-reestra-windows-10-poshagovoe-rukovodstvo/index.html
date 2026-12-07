@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редактор реестра regedit в Windows 10: ветки, экспорт и создание параметров</title>
+  <meta name="description" content="Как открыть regedit, как устроены ветки реестра, как сохранить копию перед правкой и как создать или изменить параметр, не навредив системе.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/nastroyka/redaktor-reestra-windows-10-poshagovoe-rukovodstvo/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Настройка", "item": "https://windowsexpert.ru/nastroyka/"}, {"@type": "ListItem", "position": 3, "name": "Редактор реестра Windows 10: как открыть и безопасно изменить параметр", "item": "https://windowsexpert.ru/nastroyka/redaktor-reestra-windows-10-poshagovoe-rukovodstvo/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/" class="is-on">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/nastroyka/">Настройка</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Редактор реестра Windows 10: как открыть и безопасно изменить параметр</span>
+    
+  
+</nav>
+  <h1>Редактор реестра Windows 10: как открыть и безопасно изменить параметр</h1>
+  <div class="slot" id="article-body"><p>Реестр хранит настройки Windows и программ. Редактор позволяет менять то, что нет в Параметрах. Работать в нём нужно осторожно: ошибочное значение может нарушить запуск системы или программ.</p>
+<h2>Как открыть</h2>
+<ul>
+<li>Нажмите Win+R, введите <strong>regedit</strong> и нажмите Enter.</li>
+<li>Подтвердите запрос контроля учётных записей.</li>
+</ul>
+<h2>Как устроены ветки</h2>
+<p>Слева находится дерево из пяти основных разделов:</p>
+<ul>
+<li><strong>HKEY_CLASSES_ROOT</strong> связи типов файлов с программами.</li>
+<li><strong>HKEY_CURRENT_USER</strong> настройки текущего пользователя.</li>
+<li><strong>HKEY_LOCAL_MACHINE</strong> настройки компьютера, общие для всех пользователей.</li>
+<li><strong>HKEY_USERS</strong> настройки всех пользователей.</li>
+<li><strong>HKEY_CURRENT_CONFIG</strong> текущая конфигурация оборудования.</li>
+</ul>
+<p>Внутри разделов находятся подразделы, а справа параметры с именем, типом и значением. Чаще всего встречаются типы: строковый (REG_SZ), DWORD (32-бит) и QWORD (64-бит).</p>
+<h2>Как сделать копию перед правкой</h2>
+<ol>
+<li>Выделите ветку, которую собираетесь менять.</li>
+<li>В меню «Файл» выберите «Экспорт».</li>
+<li>Укажите имя файла, оставьте выбранным «Выбранная ветвь» и сохраните.</li>
+</ol>
+<p>Чтобы вернуть значения, дважды нажмите на сохранённый файл <strong>.reg</strong>. Для страховки создайте также точку восстановления системы.</p>
+<h2>Как изменить параметр</h2>
+<ol>
+<li>Перейдите по пути в левой части окна. Путь можно вставить в строку адреса вверху.</li>
+<li>Дважды нажмите на нужный параметр справа.</li>
+<li>Введите новое значение и нажмите «ОК».</li>
+</ol>
+<h2>Как создать параметр</h2>
+<ol>
+<li>Нажмите правой кнопкой на пустом месте справа.</li>
+<li>Выберите «Создать» и нужный тип: «Параметр DWORD (32 бита)» или «Строковый параметр».</li>
+<li>Введите точное имя, как указано в инструкции, с учётом регистра.</li>
+<li>Дважды нажмите и задайте значение.</li>
+</ol>
+<p>Если нужного раздела нет, создайте его: правой кнопкой на родительской ветке, «Создать», «Раздел».</p>
+<h2>Правила безопасной работы</h2>
+<ul>
+<li>Меняйте только то, что знаете и что описано в проверенной инструкции.</li>
+<li>Не запускайте чужие .reg-файлы без чтения: откройте их в блокноте и посмотрите, что они меняют.</li>
+<li>После правки перезагрузите компьютер, чтобы изменения вступили в силу.</li>
+</ul>
+<p>Если что-то пошло не так, смотрите <a href="/nastroyka/polnoe-rukovodstvo-po-vosstanovleniyu-reestra-windows-10/">восстановление реестра Windows 10</a>. Про чистку реестра программами написано на странице <a href="/nastroyka/kak-pochistit-reestr/">как почистить реестр</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

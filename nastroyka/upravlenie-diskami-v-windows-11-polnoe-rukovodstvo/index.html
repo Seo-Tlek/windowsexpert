@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Управление дисками Windows 11: тома, буквы и нераспределённая область</title>
+  <meta name="description" content="Как открыть оснастку «Управление дисками» и прочитать её: что такое том, раздел, буква диска, нераспределённая область и статус «Исправен».">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/nastroyka/upravlenie-diskami-v-windows-11-polnoe-rukovodstvo/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Настройка", "item": "https://windowsexpert.ru/nastroyka/"}, {"@type": "ListItem", "position": 3, "name": "Управление дисками в Windows 11: как открыть и что там написано", "item": "https://windowsexpert.ru/nastroyka/upravlenie-diskami-v-windows-11-polnoe-rukovodstvo/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/" class="is-on">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/nastroyka/">Настройка</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Управление дисками в Windows 11: как открыть и что там написано</span>
+    
+  
+</nav>
+  <h1>Управление дисками в Windows 11: как открыть и что там написано</h1>
+  <div class="slot" id="article-body"><p>«Управление дисками» показывает все накопители компьютера и их разделы. Если диск пропал из проводника или нужно проверить, сколько места свободно, начинать надо отсюда.</p>
+<h2>Как открыть</h2>
+<ul>
+<li>Нажмите Win+X и выберите «Управление дисками».</li>
+<li>Или нажмите Win+R и введите <strong>diskmgmt.msc</strong>.</li>
+</ul>
+<h2>Как устроено окно</h2>
+<p>В верхней части список томов: буква, тип, файловая система, размер, статус. В нижней части схема: слева «Диск 0», «Диск 1» и так далее, справа цветные блоки, разделы каждого диска.</p>
+<h2>Основные понятия</h2>
+<ul>
+<li><strong>Диск</strong> физическое устройство: SSD, жёсткий диск, флешка.</li>
+<li><strong>Раздел</strong> часть диска. Один диск можно разделить на несколько разделов.</li>
+<li><strong>Том</strong> раздел, на котором создана файловая система и который можно использовать. Обычно том и раздел это одно и то же.</li>
+<li><strong>Буква диска</strong> имя тома в проводнике: C, D, E. Без буквы том есть, но в проводнике не виден.</li>
+<li><strong>Нераспределённая область</strong> чёрный блок свободного места, в котором ещё нет тома. Из неё можно создать новый том.</li>
+</ul>
+<h2>Какие разделы вы увидите на системном диске</h2>
+<ul>
+<li><strong>Системный раздел EFI</strong> (около 100 МБ) хранит загрузчик. Его не трогают.</li>
+<li><strong>Основной раздел с буквой C</strong> это сама Windows и ваши файлы.</li>
+<li><strong>Раздел восстановления</strong> нужен для среды восстановления Windows.</li>
+</ul>
+<h2>Что означают статусы</h2>
+<p>«Исправен» значит, что всё в порядке. «Не в сети» означает, что диск отключён: нажмите на нём правой кнопкой и выберите «В сети». «Не инициализирован» значит, что диск новый, и его нужно подготовить.</p>
+<h2>Что можно сделать с томом</h2>
+<p>Правой кнопкой на томе открывается меню: «Изменить букву диска», «Форматировать», «Сжать том», «Расширить том», «Удалить том». Форматирование и удаление стирают данные, поэтому перед ними проверьте, что выбрали нужный том.</p>
+<h2>Что смотреть дальше</h2>
+<p>Если вы хотите создать второй диск из C, смотрите <a href="/nastroyka/kak-razdelit-disk-c-na-dva-diska-na-windows-11/">инструкцию по разделению диска</a>. Если пропала буква, поможет страница <a href="/oshibki/propal-disk-d-na-windows-10/">про пропавший диск D</a>. О том, как диск переводят из MBR в GPT, написано на странице <a href="/nastroyka/preobrazovanie-mbr-v-gpt/">преобразование MBR в GPT</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Системные прерывания грузят процессор: что делать</title>
+  <meta name="description" content="Процесс «Системные прерывания» грузит процессор на 10-50%? Узнайте причины и как исправить: драйверы, USB, сеть, BIOS, быстрый запуск. Инструкция для Windows 10 и 11.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/oshibki/sistemnye-preryvaniya-gruzyat-proczessor/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Ошибки", "item": "https://windowsexpert.ru/oshibki/"}, {"@type": "ListItem", "position": 3, "name": "Системные прерывания грузят процессор: как исправить", "item": "https://windowsexpert.ru/oshibki/sistemnye-preryvaniya-gruzyat-proczessor/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/" class="is-on">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/oshibki/">Ошибки</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Системные прерывания грузят процессор: как исправить</span>
+    
+  
+</nav>
+  <h1>Системные прерывания грузят процессор: как исправить</h1>
+  <div class="slot" id="article-body"><p>В «Диспетчере задач» вы видите строку «Системные прерывания» (System Interrupts) с высокой нагрузкой? Это не вирус и не программа, а учёт времени, которое процессор тратит на обработку запросов от устройств. В норме нагрузка до 1-2%. Если выше 5-10% постоянно, значит, какое-то устройство или его драйвер работает неправильно.</p>
+<h2>Основные причины</h2>
+<ul><li>неисправный или устаревший драйвер (сеть, звук, видео, чипсет);</li><li>проблемное USB-устройство или хаб;</li><li>неисправный кабель, блок питания, внешний диск;</li><li>устаревший BIOS;</li><li>конфликт функций энергосбережения.</li></ul>
+<h2>Как найти виновника</h2>
+<h3>Отключайте устройства по очереди</h3>
+<p>Отсоедините от компьютера всё USB: флешки, мышь, принтер, веб-камеру. Если нагрузка упала, подключайте обратно по одному.</p>
+<h3>Проверьте драйверы</h3>
+<p>Обновите драйверы чипсета, сетевой карты, Wi-Fi, звука. Скачивайте их с сайта производителя материнской платы или ноутбука, а не через «Центр обновления». Если проблема началась после обновления, откатите драйвер.</p>
+<h3>Временно отключите устройства в «Диспетчере устройств»</h3>
+<p>Отключайте по очереди сетевой адаптер, звуковое устройство, Bluetooth. Падение нагрузки покажет источник проблемы.</p>
+<h3>Отключите быстрый запуск</h3>
+<p>«Панель управления» → «Электропитание» → «Действие кнопок питания» → «Изменение параметров, которые сейчас недоступны» → снимите галочку «Включить быстрый запуск».</p>
+<h3>Обновите BIOS</h3>
+<p>На новых версиях часто исправляют проблемы с прерываниями. Делайте это строго по инструкции производителя.</p>
+<h3>Используйте LatencyMon</h3>
+<p>Утилита покажет, какой драйвер генерирует задержки (DPC/ISR). Чаще всего это <code>ndis.sys</code>, <code>nvlddmkm.sys</code>, <code>storport.sys</code>.</p>
+<h2>Если ничего не помогло</h2>
+<p>Проверьте оборудование: расшатанный разъём, износ блока питания, неисправный жёсткий диск. Системные прерывания часто растут на фоне аппаратной неисправности. Также посмотрите, <a href="/oshibki/wmi-provider-host/">не грузят ли CPU другие процессы</a>.</p>
+<h2>Частые вопросы</h2>
+<p><strong>Можно ли завершить «Системные прерывания»?</strong> Нет, это часть ядра, процесс завершить нельзя.</p>
+<p><strong>Это вирус?</strong> Нет, но вирусы могут вызывать нагрузку косвенно, поэтому проверьте систему антивирусом.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

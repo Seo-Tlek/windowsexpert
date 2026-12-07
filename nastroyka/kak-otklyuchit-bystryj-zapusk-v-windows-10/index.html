@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Быстрый запуск Windows 10: что это и как выключить, не отключая сон</title>
+  <meta name="description" content="Что делает быстрый запуск с гибернацией, почему из-за него компьютер «не выключается» полностью, и как отключить только эту функцию, не трогая спящий режим.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/nastroyka/kak-otklyuchit-bystryj-zapusk-v-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Настройка", "item": "https://windowsexpert.ru/nastroyka/"}, {"@type": "ListItem", "position": 3, "name": "Как отключить быстрый запуск в Windows 10", "item": "https://windowsexpert.ru/nastroyka/kak-otklyuchit-bystryj-zapusk-v-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/" class="is-on">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/nastroyka/">Настройка</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как отключить быстрый запуск в Windows 10</span>
+    
+  
+</nav>
+  <h1>Как отключить быстрый запуск в Windows 10</h1>
+  <div class="slot" id="article-body"><p>Быстрый запуск сохраняет состояние ядра Windows на диск при выключении, поэтому следующий старт происходит быстрее. Фактически «Завершение работы» превращается в особый вид гибернации. Из-за этого иногда возникают странности.</p>
+<h2>Когда его стоит выключить</h2>
+<ul>
+<li>Компьютер после выключения не обновляется или не применяет настройки.</li>
+<li>Две системы на одном диске: общий диск может оказаться заблокированным.</li>
+<li>USB-устройства или подсветка продолжают работать после выключения.</li>
+<li>Не запускаются некоторые драйверы или сеть после включения.</li>
+</ul>
+<p>Простой способ обойти проблему разово: используйте «Перезагрузку». Она всегда выполняет полный перезапуск.</p>
+<h2>Как отключить</h2>
+<ol>
+<li>Откройте «Панель управления» (Win+R, <strong>control</strong>).</li>
+<li>Выберите «Электропитание».</li>
+<li>Слева нажмите «Действия кнопок питания».</li>
+<li>Нажмите «Изменение параметров, которые сейчас недоступны».</li>
+<li>Снимите галочку «Включить быстрый запуск (рекомендуется)».</li>
+<li>Нажмите «Сохранить изменения».</li>
+</ol>
+<h2>Если пункта нет</h2>
+<p>Строка с быстрым запуском появляется только при включённой гибернации. Если её нет, откройте командную строку от администратора и выполните <strong>powercfg /h on</strong>, затем вернитесь в то же окно.</p>
+<h2>Что будет после отключения</h2>
+<p>Компьютер будет включаться немного дольше: на SSD разница обычно в несколько секунд, на жёстком диске заметнее. Спящий режим при этом продолжит работать как раньше, это отдельная функция.</p>
+<h2>Не путайте с командой powercfg /h off</h2>
+<p>Эта команда отключает гибернацию целиком, и быстрый запуск пропадает вместе с ней. Если вам нужна только отмена быстрого запуска, достаточно галочки выше.</p>
+<p>Про сон и гашение экрана читайте на странице <a href="/nastroyka/kak-otklyuchit-spyashhij-rezhim-v-windows-10/">как отключить спящий режим</a>. Если компьютер просто долго включается, смотрите <a href="/performance/dolgo-zagruzhaetsya-kompyuter/">страницу про долгую загрузку</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Обновление драйвера видеокарты Nvidia, AMD и Intel: официальный способ и откат</title>
+  <meta name="description" content="Как правильно обновить драйвер видеокарты в Windows 10: официальные утилиты Nvidia, AMD и Intel, почему обновление через диспетчер устройств часто ставит не то, и как откатить драйвер, если экран стал чёрным.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/main/kak-obnovit-drajvera-videokarty/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Общее", "item": "https://windowsexpert.ru/main/"}, {"@type": "ListItem", "position": 3, "name": "Как обновить драйвер видеокарты на Windows 10", "item": "https://windowsexpert.ru/main/kak-obnovit-drajvera-videokarty/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/" class="is-on">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/main/">Общее</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как обновить драйвер видеокарты на Windows 10</span>
+    
+  
+</nav>
+  <h1>Как обновить драйвер видеокарты на Windows 10</h1>
+  <div class="slot" id="article-body"><p>Свежий драйвер видеокарты исправляет ошибки в играх и программах и иногда добавляет скорость. Обновлять его нужно с официальных источников.</p>
+<h2>Какая у вас видеокарта</h2>
+<p>Нажмите Win+X, «Диспетчер устройств», раскройте «Видеоадаптеры». Там будет название, например NVIDIA GeForce, AMD Radeon или Intel UHD Graphics. Если видеокарт две (встроенная и дискретная, как у многих ноутбуков), обновлять нужно обе.</p>
+<h2>Официальные способы</h2>
+<ul>
+<li><strong>Nvidia:</strong> приложение NVIDIA App (или GeForce Experience) само находит драйвер. Либо скачайте драйвер вручную на сайте nvidia.com, раздел «Драйверы», указав модель карты и систему.</li>
+<li><strong>AMD:</strong> программа AMD Software: Adrenalin Edition. Или скачайте драйвер на сайте amd.com.</li>
+<li><strong>Intel:</strong> утилита Intel Driver and Support Assistant или драйвер с сайта intel.com.</li>
+<li><strong>Ноутбуки:</strong> часто безопаснее брать драйвер на сайте производителя ноутбука, так как для них есть особые версии.</li>
+</ul>
+<p>Запустите скачанный установщик, выберите «Экспресс-установка» и перезагрузите компьютер.</p>
+<h2>Почему не стоит обновлять через диспетчер устройств</h2>
+<p>Кнопка «Обновить драйвер» в диспетчере ищет только в базе Windows. Ответ «наиболее подходящие драйверы уже установлены» не означает, что драйвер свежий: там могут быть версии на много месяцев старше. Нередко ставится и общий драйвер без панели управления видеокартой.</p>
+<h2>Если после обновления стало хуже</h2>
+<ol>
+<li>В диспетчере устройств нажмите правой кнопкой на видеокарту, «Свойства», вкладка «Драйвер».</li>
+<li>Нажмите «Откатить» и подтвердите.</li>
+</ol>
+<p>Если кнопка недоступна, скачайте предыдущую версию драйвера на сайте производителя и установите её.</p>
+<h2>Если экран чёрный и вы не видите рабочий стол</h2>
+<p>Загрузитесь в безопасный режим: на экране входа зажмите Shift и выберите «Перезагрузка», затем «Поиск и устранение неисправностей», «Дополнительные параметры», «Параметры загрузки», F4. В безопасном режиме откатите драйвер, как описано выше.</p>
+<h2>Если проблемы остаются</h2>
+<p>Для полной чистоты удалите старый драйвер программой Display Driver Uninstaller и установите новый заново. Настройку планирования графического процессора эта страница не разбирает: см. <a href="/nastroyka/chto-takoe-planirovanie-graficheskogo-proczessora-s-apparatnym-uskoreniem/">планирование GPU</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Код 0xC004F074 при активации Windows 10: время, служба защиты ПО, связь с сервером и ключ</title>
+  <meta name="description" content="Что означает ошибка активации 0xC004F074 и как её исправить: проверить время и дату, службу защиты программного обеспечения, подключение к серверу активации и тип ключа.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/oshibki/oshibka-aktivaczii-windows-10-s-kodom-0xc004f074-kak-ispravit-problemu/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Ошибки", "item": "https://windowsexpert.ru/oshibki/"}, {"@type": "ListItem", "position": 3, "name": "Ошибка активации Windows 10 с кодом 0xC004F074", "item": "https://windowsexpert.ru/oshibki/oshibka-aktivaczii-windows-10-s-kodom-0xc004f074-kak-ispravit-problemu/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/" class="is-on">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/oshibki/">Ошибки</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Ошибка активации Windows 10 с кодом 0xC004F074</span>
+    
+  
+</nav>
+  <h1>Ошибка активации Windows 10 с кодом 0xC004F074</h1>
+  <div class="slot" id="article-body"><p>Код 0xC004F074 появляется, когда Windows не может связаться со службой управления ключами (KMS) или ключ не подходит для способа активации. На домашнем компьютере это значит, что система пытается активироваться как корпоративная копия.</p>
+<h2>1. Проверьте дату, время и часовой пояс</h2>
+<p>Откройте Параметры, «Время и язык», включите «Установить время автоматически» и нажмите «Синхронизировать». Серверы активации отклоняют запросы при большом расхождении времени.</p>
+<h2>2. Проверьте службу защиты программного обеспечения</h2>
+<ol>
+<li>Нажмите Win+R, введите <strong>services.msc</strong>.</li>
+<li>Найдите «Служба защиты программного обеспечения» (Software Protection).</li>
+<li>Если она остановлена, нажмите «Запустить». Тип запуска должен быть «Автоматически (отложенный запуск)».</li>
+</ol>
+<h2>3. Проверьте подключение к серверу активации</h2>
+<p>Нужен доступ в интернет без блокировок: отключите VPN и прокси, проверьте, что брандмауэр или антивирус не блокируют соединения системы. Если компьютер рабочий и подключён к корпоративной сети, KMS-сервер организации должен быть доступен: обратитесь к администратору.</p>
+<h2>4. Проверьте тип ключа</h2>
+<p>В командной строке от имени администратора выполните <strong>slmgr /dlv</strong>. В окне будет указан канал лицензии. Если там «VOLUME_KMSCLIENT», у вас установлен корпоративный ключ, который требует KMS-сервера. Для домашнего компьютера нужен обычный (розничный) ключ или цифровая лицензия.</p>
+<ol>
+<li>Введите свой ключ: <strong>slmgr /ipk ВАШ-КЛЮЧ</strong>.</li>
+<li>Активируйте: <strong>slmgr /ato</strong>.</li>
+</ol>
+<p>Ключ можно найти на наклейке на ноутбуке, в письме о покупке или в учётной записи Майкрософт, если лицензия привязана к ней.</p>
+<h2>5. Устранение неполадок активации</h2>
+<p>Откройте Параметры, «Обновление и безопасность», «Активация». Если там есть «Устранение неполадок», запустите. После смены оборудования выберите «Я недавно сменил оборудование на этом устройстве».</p>
+<h2>Если Windows активировали сторонней программой</h2>
+<p>Ошибка часто появляется именно у копий, активированных неофициальными средствами: они подменяют сервер KMS, и после обновления связь теряется. Надёжное решение только одно: легальная лицензия и ввод её ключа.</p>
+<p>Если код другой, эта страница не подойдёт: она касается только 0xC004F074. Если вместе с ним в обновлении возникает код 0x80070005, смотрите <a href="/oshibki/kak-ispravit-oshibku-0x80070005-v-windows-10/">ошибка 0x80070005</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

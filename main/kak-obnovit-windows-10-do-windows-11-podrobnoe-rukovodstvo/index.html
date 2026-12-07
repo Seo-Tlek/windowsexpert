@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Обновление Windows 10 до Windows 11: проверка TPM и Secure Boot, откат</title>
+  <meta name="description" content="Как перейти с Windows 10 на Windows 11 с сохранением программ и файлов, как проверить TPM и Secure Boot, что делать, если пишет «компьютер не соответствует», и как вернуться назад.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/main/kak-obnovit-windows-10-do-windows-11-podrobnoe-rukovodstvo/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Общее", "item": "https://windowsexpert.ru/main/"}, {"@type": "ListItem", "position": 3, "name": "Как обновить Windows 10 до Windows 11 без потери программ", "item": "https://windowsexpert.ru/main/kak-obnovit-windows-10-do-windows-11-podrobnoe-rukovodstvo/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/" class="is-on">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/main/">Общее</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как обновить Windows 10 до Windows 11 без потери программ</span>
+    
+  
+</nav>
+  <h1>Как обновить Windows 10 до Windows 11 без потери программ</h1>
+  <div class="slot" id="article-body"><p>Обновление на месте сохраняет файлы, программы и настройки. Перед ним нужно убедиться, что компьютер подходит, и сделать копию важных данных.</p>
+<h2>Что требуется</h2>
+<ul>
+<li>64-разрядный процессор с двумя и более ядрами, от 1 ГГц, из списка совместимых.</li>
+<li>4 ГБ оперативной памяти и 64 ГБ свободного места.</li>
+<li>Режим загрузки UEFI с включённым Secure Boot.</li>
+<li>Модуль TPM версии 2.0.</li>
+</ul>
+<h2>Как проверить</h2>
+<ul>
+<li><strong>TPM.</strong> Нажмите Win+R, введите <strong>tpm.msc</strong>. В окне должно быть «Версия спецификации: 2.0». Если пишет «Не удаётся найти совместимый TPM», проверьте в BIOS пункт Intel PTT или AMD fTPM и включите его.</li>
+<li><strong>Secure Boot.</strong> Нажмите Win+R, введите <strong>msinfo32</strong>, найдите строки «Режим BIOS» (должно быть UEFI) и «Состояние безопасной загрузки» (Вкл.).</li>
+<li>Также можно запустить приложение «Проверка работоспособности ПК» от Microsoft.</li>
+</ul>
+<h2>Как обновиться</h2>
+<ol>
+<li>Откройте Параметры, «Обновление и безопасность», «Центр обновления Windows». Если компьютер подходит, появится предложение перейти на Windows 11: нажмите «Загрузить и установить».</li>
+<li>Если предложения нет, используйте «Помощник по установке Windows 11» с сайта Microsoft.</li>
+<li>Не выключайте компьютер до конца, процесс занимает от 30 минут до пары часов.</li>
+</ol>
+<h2>Если пишет «этот компьютер не соответствует требованиям»</h2>
+<p>Сначала включите нужное в BIOS: UEFI, Secure Boot, TPM. Если процессор или TPM действительно не подходят, Microsoft обновление не поддерживает. Существуют обходные пути (реестр, Rufus), но после них компьютер оказывается в неподдерживаемой конфигурации: обновления могут приходить с ошибками. Решайте сами и обязательно сделайте резервную копию.</p>
+<h2>Как откатиться</h2>
+<p>В течение 10 дней после обновления можно вернуться на Windows 10: Параметры, «Система», «Восстановление», «Назад». Не удаляйте папку Windows.old раньше срока, иначе откат станет невозможен.</p>
+<h2>Что сделать заранее</h2>
+<ul>
+<li>Скопируйте важные файлы на внешний диск.</li>
+<li>Обновите драйверы, особенно видеокарты и сети.</li>
+<li>Освободите место на системном диске.</li>
+</ul>
+<p>Если вам нужна чистая установка, а не обновление, это другой путь: <a href="/main/kak-sozdat-zagruzochnuyu-fleshku-windows-11/">загрузочная флешка Windows 11</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

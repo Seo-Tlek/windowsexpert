@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Не удаляется папка Windows 10: файл занят, нет прав, длинный путь или диск только для чтения</title>
+  <meta name="description" content="Практические способы удалить папку, которая не удаляется: найти программу, которая её держит, получить права, обойти длинный путь и проверить атрибуты и диск.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/oshibki/ne-udalyaetsya-papka-na-kompyutere-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Ошибки", "item": "https://windowsexpert.ru/oshibki/"}, {"@type": "ListItem", "position": 3, "name": "Папка не удаляется на компьютере с Windows 10: что делать", "item": "https://windowsexpert.ru/oshibki/ne-udalyaetsya-papka-na-kompyutere-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/" class="is-on">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/oshibki/">Ошибки</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Папка не удаляется на компьютере с Windows 10: что делать</span>
+    
+  
+</nav>
+  <h1>Папка не удаляется на компьютере с Windows 10: что делать</h1>
+  <div class="slot" id="article-body"><p>Если Windows пишет «Папка используется», «Нет доступа» или «Не удалось найти элемент», причина обычно одна из четырёх. Проверяйте по очереди.</p>
+<h2>1. Файл занят программой</h2>
+<ol>
+<li>Закройте программы, которые могли использовать папку, и перезапустите проводник (диспетчер задач, «Проводник Windows», «Перезапустить»).</li>
+<li>Если не помогло, нажмите Win+R, введите <strong>resmon</strong>. Вкладка «ЦП», блок «Связанные дескрипторы». В поиске введите название папки: в списке появятся процессы, которые её держат. Завершите их (правой кнопкой, «Завершить процесс»).</li>
+<li>Проще всего перезагрузить компьютер и сразу удалить папку.</li>
+</ol>
+<h2>2. Нет прав</h2>
+<p>Если папка принадлежит другой учётной записи или системе, сначала станьте её владельцем. В командной строке от имени администратора выполните:</p>
+<ol>
+<li><strong>takeown /f "C:\путь\папка" /r /d y</strong></li>
+<li><strong>icacls "C:\путь\папка" /grant Администраторы:F /t</strong></li>
+<li><strong>rd /s /q "C:\путь\папка"</strong></li>
+</ol>
+<p>Для английской системы вместо «Администраторы» впишите <strong>Administrators</strong>. Не применяйте команды к системным папкам Windows.</p>
+<h2>3. Слишком длинный путь</h2>
+<p>Если путь к вложенным папкам длиннее 260 символов, проводник не справляется. Используйте команду с префиксом: <strong>rd /s /q "\\?\C:\путь\папка"</strong>. Другой приём: создайте пустую папку и выполните <strong>robocopy "C:\пустая" "C:\путь\папка" /mir</strong>, затем удалите обе папки.</p>
+<h2>4. Атрибуты и диск</h2>
+<ul>
+<li>Снимите атрибуты «только чтение», «скрытый» и «системный»: <strong>attrib -r -s -h "C:\путь\папка" /s /d</strong>.</li>
+<li>Если папка на внешнем диске или флешке с защитой от записи, проверьте переключатель на корпусе.</li>
+<li>Если Windows пишет об ошибке диска, запустите проверку: <strong>chkdsk C: /f</strong> (понадобится перезагрузка).</li>
+</ul>
+<h2>Если и это не помогло</h2>
+<p>Загрузитесь в безопасный режим и удалите папку там. Если вы пытаетесь удалить папку Windows.old, используйте очистку диска: <a href="/main/kak-udalit-papku-windows-old/">как удалить Windows.old</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

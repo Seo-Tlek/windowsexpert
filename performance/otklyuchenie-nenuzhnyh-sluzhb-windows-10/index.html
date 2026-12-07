@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отключение ненужных служб Windows 10: безопасный список</title>
+  <meta name="description" content="Какие службы Windows 10 можно отключить для ускорения системы. Безопасный список, рекомендации и службы, которые трогать нельзя. Как отключить через services.msc.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/performance/otklyuchenie-nenuzhnyh-sluzhb-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Производительность", "item": "https://windowsexpert.ru/performance/"}, {"@type": "ListItem", "position": 3, "name": "Отключение ненужных служб Windows 10", "item": "https://windowsexpert.ru/performance/otklyuchenie-nenuzhnyh-sluzhb-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/" class="is-on">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/performance/">Производительность</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Отключение ненужных служб Windows 10</span>
+    
+  
+</nav>
+  <h1>Отключение ненужных служб Windows 10</h1>
+  <div class="slot" id="article-body"><p>Службы работают в фоне и потребляют память и процессор. На слабом ПК отключение редко используемых служб немного ускоряет систему, но бездумное отключение может её сломать. Ниже безопасный подход.</p>
+<h2>Как открыть службы</h2>
+<p>Win+R → <code>services.msc</code>. Двойной клик по службе → «Тип запуска».</p>
+<p><strong>Важно:</strong> вместо «Отключена» лучше ставить «Вручную»: система запустит службу сама, если она понадобится. Перед изменениями создайте точку восстановления.</p>
+<h2>Службы, которые обычно можно отключить или перевести на «Вручную»</h2>
+<table><thead><tr><th>Служба</th><th>Когда можно отключить</th></tr></thead><tbody><tr><td>Факс</td><td>если нет факса</td></tr><tr><td>Диспетчер печати</td><td>если нет принтера</td></tr><tr><td>Служба поддержки Bluetooth</td><td>если Bluetooth не используется</td></tr><tr><td>Удалённый реестр</td><td>почти всегда</td></tr><tr><td>Вторичный вход в систему</td><td>если не используется</td></tr><tr><td>Служба Xbox Live (сетевая, диспетчер аутентификации и др.)</td><td>если не играете в игры из Microsoft Store</td></tr><tr><td>Служба географического положения</td><td>если не нужна геолокация</td></tr><tr><td>Touch Keyboard and Handwriting Panel</td><td>на ПК без сенсорного экрана</td></tr><tr><td>Служба записи компакт-дисков IMAPI</td><td>если нет оптического привода</td></tr><tr><td>SysMain (Superfetch)</td><td>на SSD может быть не нужна</td></tr><tr><td>Windows Search</td><td>если не пользуетесь поиском (но поиск будет медленнее)</td></tr><tr><td>Функциональные возможности для подключённых пользователей и телеметрия (DiagTrack)</td><td>для снижения передачи данных</td></tr></tbody></table>
+<h2>Службы, которые трогать нельзя</h2>
+<ul><li>Windows Update, Центр безопасности, Защитник Windows;</li><li>Удалённый вызов процедур (RPC), DCOM, DHCP-клиент, DNS-клиент;</li><li>Plug and Play, Диспетчер учётных записей безопасности;</li><li>Windows Audio и службы сети, если вы ими пользуетесь.</li></ul>
+<h2>Как отключить</h2>
+<ol><li>Откройте свойства службы.</li><li>Нажмите «Остановить».</li><li>Выберите тип запуска.</li><li>Перезагрузите компьютер и проверьте работу.</li></ol>
+<p>Если что-то пошло не так, верните тип запуска «Автоматически» или откатите систему.</p>
+<h2>Реальный эффект</h2>
+<p>Экономия обычно составляет 100-300 МБ ОЗУ и небольшую нагрузку на CPU. Основные тормоза чаще лежат в автозагрузке, диске и драйверах. См. <a href="/performance/optimization-windows-10/">Оптимизация Windows 10</a>.</p>
+<h2>Частые вопросы</h2>
+<p><strong>Можно ли отключить SysMain?</strong> На SSD можно, на HDD лучше оставить.</p>
+<p><strong>Ускорит ли это игры?</strong> Немного, если сильно мешают фоновые службы.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>

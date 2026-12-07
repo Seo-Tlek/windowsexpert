@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Восстановление реестра Windows 10: точка восстановления, резервная копия и RegBack</title>
+  <meta name="description" content="Как вернуть реестр после неудачной правки: импорт .reg-копии, точка восстановления, среда восстановления и копия из RegBack, если Windows не загружается.">
+  
+  <link rel="canonical" href="https://windowsexpert.ru/nastroyka/polnoe-rukovodstvo-po-vosstanovleniyu-reestra-windows-10/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://windowsexpert.ru/"}, {"@type": "ListItem", "position": 2, "name": "Настройка", "item": "https://windowsexpert.ru/nastroyka/"}, {"@type": "ListItem", "position": 3, "name": "Как восстановить реестр в Windows 10", "item": "https://windowsexpert.ru/nastroyka/polnoe-rukovodstvo-po-vosstanovleniyu-reestra-windows-10/"}]}</script>
+  
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="topbar">
+    <div class="frame topbar-row">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0e4c9a"/>
+          <rect x="7" y="8" width="18" height="12" rx="2" fill="#ffffff"/>
+          <rect x="12" y="21" width="8" height="2" fill="#ffffff"/>
+          <rect x="9" y="23" width="14" height="2" rx="1" fill="#ffffff"/>
+        </svg>
+        Windows Expert
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <nav class="menu" id="site-menu" aria-label="Разделы">
+        
+        <a href="/main/">Общее</a>
+        
+        <a href="/nastroyka/" class="is-on">Настройка</a>
+        
+        <a href="/oshibki/">Ошибки</a>
+        
+        <a href="/decor/">Оформление</a>
+        
+        <a href="/performance/">Производительность</a>
+        
+        <a href="/windows-11/">Windows 11</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    
+<article class="frame article-page">
+  <nav class="crumb" aria-label="Путь">
+  
+    
+    <a href="/">Главная</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <a href="/nastroyka/">Настройка</a><span class="sep" aria-hidden="true">/</span>
+    
+  
+    
+    <span>Как восстановить реестр в Windows 10</span>
+    
+  
+</nav>
+  <h1>Как восстановить реестр в Windows 10</h1>
+  <div class="slot" id="article-body"><p>Если после правки реестра система работает странно или не загружается, есть несколько способов откатиться. Выбирайте тот, что подходит вашей ситуации: от самого простого к самому сложному.</p>
+<h2>Способ 1. Импортировать свою копию</h2>
+<p>Если перед правкой вы делали экспорт (Файл, Экспорт в редакторе реестра), дважды нажмите на сохранённый файл <strong>.reg</strong> и подтвердите слияние. Значения вернутся такими, какими были при экспорте. Если вы создавали новый параметр, он останется: удалите его вручную.</p>
+<h2>Способ 2. Точка восстановления</h2>
+<ol>
+<li>Нажмите Win+R, введите <strong>rstrui</strong>.</li>
+<li>Выберите «Выбрать другую точку восстановления».</li>
+<li>Укажите точку, созданную до проблемы, и подтвердите.</li>
+</ol>
+<p>Реестр вернётся к состоянию на момент создания точки. Личные файлы не затрагиваются. Подробнее о точках восстановления написано на странице <a href="/nastroyka/kak-sdelat-otkat-sistemy-v-windows-10/">про откат системы</a>.</p>
+<h2>Способ 3. Если Windows не загружается</h2>
+<ol>
+<li>Загрузитесь с установочной флешки или вызовите среду восстановления (три принудительных выключения при загрузке).</li>
+<li>Выберите «Поиск и устранение неисправностей», «Дополнительные параметры», «Восстановление системы».</li>
+<li>Укажите точку восстановления.</li>
+</ol>
+<h2>Способ 4. Копия из RegBack</h2>
+<p>В прежних версиях Windows 10 система сама сохраняла копию реестра в папке <strong>C:\Windows\System32\config\RegBack</strong>. Начиная с версии 1803 эта автоматическая копия по умолчанию отключена, и файлы в папке часто имеют размер 0 КБ. Проверьте их размер: если нули, этот способ не сработает.</p>
+<p>Если файлы нормального размера, откройте командную строку в среде восстановления и выполните:</p>
+<ol>
+<li><strong>cd C:\Windows\System32\config</strong> (букву диска проверьте командой <strong>dir</strong>, в среде восстановления она может быть другой).</li>
+<li><strong>ren SYSTEM SYSTEM.bad</strong></li>
+<li><strong>copy RegBack\SYSTEM</strong></li>
+</ol>
+<p>Для других кустов (SOFTWARE, SAM) повторите по той же схеме. Перезагрузите компьютер.</p>
+<h2>Если ничего не помогло</h2>
+<p>Остаётся сброс системы с сохранением файлов: <a href="/main/sbrosit-windows-10/">как сбросить Windows 10</a>. Это последний вариант: программы придётся ставить заново.</p>
+<h2>На будущее</h2>
+<p>Перед каждой правкой делайте экспорт ветки. Как открыть редактор и безопасно работать в нём, описано на странице <a href="/nastroyka/redaktor-reestra-windows-10-poshagovoe-rukovodstvo/">редактор реестра Windows 10</a>. Чистка реестра программами это другая тема, её разбирает страница <a href="/nastroyka/kak-pochistit-reestr/">как почистить реестр</a>.</p></div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="frame foot-grid">
+      <div>
+        <strong>Windows Expert</strong>
+        <p>Справочник по Windows 10 и Windows 11: настройка, ошибки, оформление и скорость.</p>
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <ul>
+          
+          <li><a href="/main/">Общее</a></li>
+          
+          <li><a href="/nastroyka/">Настройка</a></li>
+          
+          <li><a href="/oshibki/">Ошибки</a></li>
+          
+          <li><a href="/decor/">Оформление</a></li>
+          
+          <li><a href="/performance/">Производительность</a></li>
+          
+          <li><a href="/windows-11/">Windows 11</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <strong>Страницы</strong>
+        <ul>
+          <li><a href="/sitemap/">Карта сайта</a></li>
+          <li><a href="/privacy-policy/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js"></script>
+</body>
+</html>
